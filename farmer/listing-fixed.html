@@ -207,7 +207,7 @@ main { padding: 40px 0 80px; }
       </svg>
       <span><span class="brand-name">FarmConnect</span><span class="brand-tag">Seller Portal</span></span>
     </a>
-    <a class="back-link" href="#">← Dashboard</a>
+    <a class="back-link" href="seller-dashboard.html">← Dashboard</a>
   </div>
 </header>
 
@@ -345,7 +345,7 @@ main { padding: 40px 0 80px; }
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
   // --- Seller Verification Check ---
-  const VERIFICATION_PAGE_URL = '/verification'; // update to your actual route
+  const VERIFICATION_PAGE_URL = 'verification.html';
 
   function showAccessError(message) {
     const accessCheck = document.getElementById('accessCheck');
@@ -367,7 +367,7 @@ main { padding: 40px 0 80px; }
       console.log('[verify-check] user:', user, 'error:', userError);
 
       if (userError || !user) {
-        window.location.href = '/login';
+        window.location.href = 'login.html';
         return;
       }
 
