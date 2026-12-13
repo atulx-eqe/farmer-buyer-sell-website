@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FarmConnect — Checkout</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Inter, sans-serif; background: #fafbf8; color: var(--charcoal); font-size: 14px; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; border: none; }
+a { text-decoration: none; color: inherit; }
+:root {
+  --green-deep: #2E7D32; --green-dark: #245F27; --green-fresh: #66BB6A;
+  --cream: #FFFDF5; --yellow: #F9A825; --charcoal: #26332A; --muted: #6B7C6E;
+  --pale-green: #E8F5E9; --border: #C8E6C9; --line: #e6eee7;
+  --shadow: 0 8px 24px rgba(38,51,42,.09);
+}
+.container { width: min(1100px, calc(100% - 40px)); margin: auto; }
+
+.top-header { background: var(--cream); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+.header-main { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { width: 38px; height: 38px; }
+.brand-name { font-family: "Playfair Display", serif; color: var(--green-deep); font-size: 19px; font-weight: 700; }
+.brand-tag { display: block; margin-top: 2px; font-size: 8px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.back-link { font-size: 12px; font-weight: 600; color: var(--green-deep); padding: 8px 14px; border: 1px solid var(--border); border-radius: 7px; background: #fff; }
+.back-link:hover { background: var(--pale-green); }
+
+main { padding: 28px 0 70px; }
+.page-head { margin-bottom: 22px; }
+.page-head h1 { font-family: "Playfair Display", serif; font-size: 28px; }
+.page-head p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+.grid { display: grid; grid-template-columns: 1fr 340px; gap: 24px; align-items: start; }
+.card { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 18px; }
+.card-head { padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--cream); display: flex; justify-content: space-between; align-items: center; }
+.card-head h2 { font-family: "Playfair Display", serif; font-size: 18px; }
+.step { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--green-deep); background: var(--pale-green); padding: 4px 10px; border-radius: 20px; }
+.card-body { padding: 18px; }
+
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 5px; }
+.field label .req { color: #c94b45; }
+.field input, .field select, .field textarea {
+  width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 11px 12px;
+  outline: none; font-size: 13px; background: #fff;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--green-deep); box-shadow: 0 0 0 3px rgba(46,125,50,.1);
+}
+.field textarea { min-height: 72px; resize: vertical; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field.full { grid-column: 1 / -1; }
+
+.qty-row { display: flex; align-items: center; gap: 12px; }
+.qty-row input { width: 100px; }
+.qty-hint { font-size: 12px; color: var(--muted); }
+
+.summary-card { position: sticky; top: 88px; }
+.summary-card .card-head { background: var(--green-deep); border-bottom: 0; }
+.summary-card .card-head h2, .summary-card .step { color: #fff; }
+.summary-card .step { background: rgba(255,255,255,.2); }
+
+.product-preview { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.product-thumb {
+  width: 64px; height: 64px; border-radius: 10px; background: var(--pale-green);
+  display: flex; align-items: center; justify-content: center; font-size: 28px; flex: none;
+  object-fit: cover;
+}
+.product-preview h3 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.product-preview .meta { font-size: 11px; color: var(--muted); }
+
+.row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; color: var(--muted); }
+.row strong { color: var(--charcoal); font-weight: 600; }
+.row.total { margin-top: 10px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 15px; font-weight: 700; color: var(--charcoal); }
+.row.total strong { color: var(--green-deep); font-size: 18px; }
+
+.wallet-box {
+  background: var(--pale-green); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px; margin: 14px 0; font-size: 12px;
+}
+.wallet-box .bal { font-family: "Playfair Display", serif; font-size: 22px; color: var(--green-deep); margin: 4px 0; }
+.wallet-box .warn { color: #c94b45; font-weight: 600; margin-top: 6px; display: none; }
+.wallet-box.insufficient .warn { display: block; }
+
+.place-btn {
+  width: 100%; height: 48px; border-radius: 8px; background: var(--green-deep); color: #fff;
+  font-weight: 700; font-size: 14px; box-shadow: 3px 3px 0 var(--yellow); margin-top: 8px;
+}
+.place-btn:hover { background: var(--green-dark); }
+.place-btn:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 12px);
+  background: var(--charcoal); color: #fff; padding: 12px 18px; border-radius: 8px;
+  font-size: 13px; opacity: 0; transition: .3s; z-index: 200; max-width: 340px; text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.empty-state { text-align: center; padding: 48px 20px; color: var(--muted); }
+.empty-state .emoji { font-size: 36px; margin-bottom: 10px; }
+
+@media (max-width: 800px) {
+  .grid { grid-template-columns: 1fr; }
+  .summary-card { position: static; order: -1; }
+  .form-grid { grid-template-columns: 1fr; }
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="container header-main">
+    <a class="brand" href="#">
+      <svg class="logo" viewBox="0 0 100 100">
+        <ellipse cx="50" cy="76" rx="37" ry="17" fill="#4CAF50"/>
+        <path d="M20 82 Q50 96 80 82 L80 90 Q50 103 20 90Z" fill="#8D6E63"/>
+        <rect x="47" y="32" width="6" height="44" rx="3" fill="#2E7D32"/>
+        <path d="M50 45 Q28 30 22 10 Q42 18 50 45Z" fill="#43A047"/>
+        <path d="M50 52 Q72 38 76 16 Q56 26 50 52Z" fill="#66BB6A"/>
+        <circle cx="50" cy="22" r="10" fill="#2E7D32"/>
+      </svg>
+      <span><span class="brand-name">FarmConnect</span><span class="brand-tag">Checkout</span></span>
+    </a>
+    <a class="back-link" href="fruits.html">← Back to products</a>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="page-head">
+      <h1>Complete your order</h1>
+      <p>Confirm quantity, delivery details, and pay with your FarmConnect wallet.</p>
+    </div>
+
+    <div id="noProduct" class="empty-state" style="display:none">
+      <div class="emoji">🛒</div>
+      <p>No product selected. Go back and choose something to buy.</p>
+      <p style="margin-top:12px"><a class="back-link" href="fruits.html">Browse fruits</a></p>
+    </div>
+
+    <div class="grid" id="checkoutGrid" style="display:none">
+      <!-- LEFT -->
+      <div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Order details</h2>
+            <span class="step">Step 1</span>
+          </div>
+          <div class="card-body">
+            <div class="field">
+              <label>Quantity <span class="req">*</span></label>
+              <div class="qty-row">
+                <input type="number" id="qtyInput" min="0.5" step="0.5" value="1" />
+                <span class="qty-hint" id="qtyHint">per unit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Delivery address</h2>
+            <span class="step">Step 2</span>
+          </div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="field">
+                <label>Full name <span class="req">*</span></label>
+                <input id="fullName" type="text" placeholder="Your name" required />
+              </div>
+              <div class="field">
+                <label>Phone <span class="req">*</span></label>
+                <input id="phone" type="tel" inputmode="numeric" placeholder="10-digit mobile" required />
+              </div>
+              <div class="field full">
+                <label>House / Flat / Building <span class="req">*</span></label>
+                <input id="house" type="text" placeholder="House no., building" required />
+              </div>
+              <div class="field full">
+                <label>Street / Area / Landmark <span class="req">*</span></label>
+                <input id="street" type="text" placeholder="Street, colony, landmark" required />
+              </div>
+              <div class="field">
+                <label>City <span class="req">*</span></label>
+                <input id="city" type="text" placeholder="City" required />
+              </div>
+              <div class="field">
+                <label>State <span class="req">*</span></label>
+                <input id="state" type="text" placeholder="State" required />
+              </div>
+              <div class="field">
+                <label>PIN code <span class="req">*</span></label>
+                <input id="pincode" type="text" inputmode="numeric" placeholder="6-digit PIN" required />
+              </div>
+              <div class="field full">
+                <label>Delivery notes (optional)</label>
+                <textarea id="notes" placeholder="Call before delivery, preferred time…"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: summary + pay -->
+      <aside class="card summary-card">
+        <div class="card-head">
+          <h2>Payment</h2>
+          <span class="step">Wallet</span>
+        </div>
+        <div class="card-body">
+          <div class="product-preview">
+            <div class="product-thumb" id="prodThumb">🍎</div>
+            <div>
+              <h3 id="prodName">—</h3>
+              <div class="meta" id="prodMeta">—</div>
+            </div>
+          </div>
+
+          <div class="row"><span>Unit price</span><strong id="unitPrice">₹0</strong></div>
+          <div class="row"><span>Quantity</span><strong id="qtyDisplay">1</strong></div>
+          <div class="row"><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
+          <div class="row"><span>Platform fee (2.5%)</span><strong id="platformFee">₹0</strong></div>
+          <div class="row total"><span>Total</span><strong id="totalAmount">₹0</strong></div>
+
+          <div class="wallet-box" id="walletBox">
+            <div style="color:var(--muted);font-size:11px">Your wallet balance</div>
+            <div class="bal" id="walletBal">₹0</div>
+            <div class="warn" id="walletWarn">Insufficient balance. Top up from the buyer dashboard.</div>
+          </div>
+
+          <button type="button" class="place-btn" id="placeOrderBtn" disabled>Pay with Wallet & Place Order</button>
+          <p style="font-size:10px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.4">
+            Amount is deducted from your FarmConnect wallet. Order goes to the seller immediately.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SUPABASE_URL = 'https://xxaehxzsgxrihsbxkspg.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_Ra5Nss03lCI4Sj5ynl5yWg_SlA0zFqj';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const $ = id => document.getElementById(id);
+let currentUser = null;
+let buyerProfile = null;
+let product = null; // from sessionStorage
+
+function showToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove('show'), 2800);
+}
+function fmtMoney(n) {
+  return '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+}
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function init() {
+  // Load product from sessionStorage (set by fruits page)
+  try {
+    product = JSON.parse(sessionStorage.getItem('fc_checkout_product') || 'null');
+  } catch { product = null; }
+
+  if (!product || !product.id) {
+    $('noProduct').style.display = '';
+    return;
+  }
+
+  $('checkoutGrid').style.display = 'grid';
+
+  // Auth
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  if (!user) {
+    showToast('Please log in to checkout');
+    setTimeout(() => { window.location.href = 'login.html'; }, 1200);
+    return;
+  }
+  currentUser = user;
+
+  // Buyer profile + wallet
+  let { data: buyer } = await supabaseClient
+    .from('buyers')
+    .select('*')
+    .eq('id', user.id)
+    .maybeSingle();
+
+  if (!buyer) {
+    const { data: profile } = await supabaseClient
+      .from('profiles')
+      .select('full_name, email')
+      .eq('id', user.id)
+      .single();
+    // ensure buyers row
+    await supabaseClient.from('buyers').upsert({
+      id: user.id,
+      full_name: profile?.full_name || 'Buyer',
+      email: profile?.email || user.email,
+      wallet_balance: 0,
+      is_active: true
+    });
+    buyer = {
+      id: user.id,
+      full_name: profile?.full_name || 'Buyer',
+      email: profile?.email || user.email,
+      wallet_balance: 0
+    };
+  }
+  buyerProfile = buyer;
+
+  // Prefill name
+  $('fullName').value = buyer.full_name || '';
+
+  // Product UI
+  $('prodName').textContent = product.name;
+  $('prodMeta').textContent = `${product.seller_name || 'Seller'} · ${product.location || ''}`;
+  $('qtyHint').textContent = `per ${product.unit || 'kg'} · max ${product.quantity || '—'}`;
+  if (product.image) {
+    $('prodThumb').outerHTML = `<img class="product-thumb" id="prodThumb" src="${escapeHtml(product.image)}" alt="" />`;
+  }
+
+  updateTotals();
+  updateWalletUI();
+}
+
+function updateTotals() {
+  const qty = parseFloat($('qtyInput').value) || 0;
+  const unit = Number(product.price) || 0;
+  const sub = qty * unit;
+  const fee = sub * 0.025;
+  const total = sub; // buyer pays full listed price; fee is platform cut from seller side conceptually
+
+  $('unitPrice').textContent = fmtMoney(unit) + ' / ' + (product.unit || 'kg');
+  $('qtyDisplay').textContent = qty + ' ' + (product.unit || 'kg');
+  $('subtotal').textContent = fmtMoney(sub);
+  $('platformFee').textContent = fmtMoney(fee);
+  $('totalAmount').textContent = fmtMoney(total);
+
+  const bal = Number(buyerProfile?.wallet_balance || 0);
+  const ok = qty > 0 && total > 0 && bal >= total;
+  $('walletBox').classList.toggle('insufficient', total > 0 && bal < total);
+  $('placeOrderBtn').disabled = !ok;
+}
+
+function updateWalletUI() {
+  $('walletBal').textContent = fmtMoney(buyerProfile?.wallet_balance || 0);
+  updateTotals();
+}
+
+$('qtyInput').addEventListener('input', updateTotals);
+
+const digitLimits = { phone: 10, pincode: 6 };
+Object.keys(digitLimits).forEach(id => {
+  $(id).addEventListener('input', () => {
+    const digitsOnly = $(id).value.replace(/\D/g, '');
+    $(id).value = digitsOnly.slice(0, digitLimits[id]);
+  });
+});
+
+$('placeOrderBtn').addEventListener('click', async () => {
+  const qty = parseFloat($('qtyInput').value);
+  const name = $('fullName').value.trim();
+  const phone = $('phone').value.trim();
+  const house = $('house').value.trim();
+  const street = $('street').value.trim();
+  const city = $('city').value.trim();
+  const state = $('state').value.trim();
+  const pin = $('pincode').value.trim();
+  const notes = $('notes').value.trim();
+
+  if (!qty || qty <= 0) { showToast('Enter a valid quantity'); return; }
+
+  if (!name) { showToast('Please enter your full name'); return; }
+  if (!phone || phone.length !== 10) { showToast(`Phone must be exactly 10 digits (you entered ${phone.length})`); return; }
+  if (!house) { showToast('Please enter your house / flat / building'); return; }
+  if (!street) { showToast('Please enter your street / area / landmark'); return; }
+  if (!city) { showToast('Please enter your city'); return; }
+  if (!state) { showToast('Please enter your state'); return; }
+  if (pin.length !== 6) { showToast(`PIN code must be exactly 6 digits (you entered ${pin.length})`); return; }
+
+  const unitPrice = Number(product.price);
+  const total = qty * unitPrice;
+  const bal = Number(buyerProfile.wallet_balance || 0);
+
+  if (bal < total) {
+    showToast('Insufficient wallet balance');
+    return;
+  }
+
+  const btn = $('placeOrderBtn');
+  btn.disabled = true;
+  btn.textContent = 'Processing…';
+
+  try {
+    // 1) Debit wallet
+    const newBal = Math.round((bal - total) * 100) / 100;
+    const { error: wErr } = await supabaseClient
+      .from('buyers')
+      .update({ wallet_balance: newBal })
+      .eq('id', currentUser.id);
+
+    if (wErr) throw new Error('Wallet debit failed: ' + wErr.message);
+
+    // 2) Create order
+    const addressLine = `${house}, ${street}, ${city}, ${state} – ${pin}`;
+    const { error: oErr } = await supabaseClient.from('buyer_orders').insert({
+      buyer_id: currentUser.id,
+      seller_id: product.seller_id || null,
+      seller_name: product.seller_name || 'Seller',
+      product_name: product.name,
+      product_category: product.category || 'fruits',
+      product_id: product.id,
+      quantity: qty,
+      unit: product.unit || 'kg',
+      unit_price: unitPrice,
+      total_amount: total,
+      status: 'pending',
+      location: product.location || city,
+      notes: [
+        `Deliver to: ${name}`,
+        `Phone: ${phone}`,
+        `Address: ${addressLine}`,
+        notes ? `Note: ${notes}` : ''
+      ].filter(Boolean).join('\n')
+    });
+
+    if (oErr) {
+      // rollback wallet
+      await supabaseClient.from('buyers').update({ wallet_balance: bal }).eq('id', currentUser.id);
+      throw new Error('Order failed: ' + oErr.message);
+    }
+
+    buyerProfile.wallet_balance = newBal;
+    updateWalletUI();
+    sessionStorage.removeItem('fc_checkout_product');
+
+    showToast('Order placed! Paid from wallet.');
+    setTimeout(() => {
+      window.location.href = 'buyer-dashboard.html';
+    }, 1400);
+
+  } catch (err) {
+    console.error(err);
+    showToast(err.message || 'Something went wrong');
+    btn.disabled = false;
+    btn.textContent = 'Pay with Wallet & Place Order';
+    updateTotals();
+  }
+});
+
+init();
+</script>
+</body>
+</html>

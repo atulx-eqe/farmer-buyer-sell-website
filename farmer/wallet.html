@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FarmConnect — My Wallet</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+    /* ── reset & base ── */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+        font-family: Inter, sans-serif;
+        background: #fafbf8;
+        color: var(--charcoal);
+        font-size: 14px;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { text-decoration: none; color: inherit; }
+    .container { width: min(880px, calc(100% - 40px)); margin: auto; }
+
+    :root {
+        --green-deep: #2E7D32;
+        --green-dark: #245F27;
+        --green-fresh: #66BB6A;
+        --cream: #FFFDF5;
+        --yellow: #F9A825;
+        --coral: #D9694F;
+        --charcoal: #26332A;
+        --muted: #6B7C6E;
+        --pale-green: #E8F5E9;
+        --border: #C8E6C9;
+        --shadow: 0 18px 44px rgba(38, 51, 42, .13);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+    }
+
+    /* ── header (matches marketplace pages) ── */
+    .top-header { background: var(--cream); border-bottom: 1px solid var(--border); }
+    .header-main { min-height: 74px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo { width: 38px; height: 38px; flex: none; }
+    .brand-name { font-family: "Playfair Display", serif; color: var(--green-deep); font-size: 19px; line-height: 1; display: block; }
+    .brand-tag { display: block; margin-top: 3px; font-size: 8px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .back-link {
+        display: flex; align-items: center; gap: 6px;
+        font-size: 12px; font-weight: 600; color: var(--green-deep);
+        padding: 9px 14px; border: 1px solid var(--border); border-radius: 7px;
+        background: #fff; transition: background .2s ease, transform .2s ease;
+    }
+    .back-link:hover { background: var(--pale-green); transform: translateX(-2px); }
+
+    /* ── page heading ── */
+    .page-head { padding: 34px 0 6px; }
+    .page-head h1 { font-family: "Playfair Display", serif; font-size: 28px; }
+    .page-head p { margin-top: 5px; color: var(--muted); font-size: 12.5px; }
+
+    /* ── balance card ── */
+    .balance-wrap { padding: 22px 0 8px; }
+    .balance-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 18px;
+        padding: 34px 30px;
+        background: linear-gradient(135deg, var(--green-deep), var(--green-dark) 65%);
+        color: #fff;
+        box-shadow: var(--shadow);
+        opacity: 0;
+        transform: translateY(14px);
+        animation: cardIn .6s ease-out .05s forwards;
+    }
+    @keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
+
+    .balance-leaf {
+        position: absolute;
+        right: -30px; top: -30px;
+        width: 220px; height: 220px;
+        opacity: .12;
+        transform: rotate(12deg);
+    }
+    .balance-label {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 11.5px; font-weight: 600;
+        letter-spacing: .06em; text-transform: uppercase;
+        color: rgba(255,255,255,.82);
+    }
+    .balance-label .dot {
+        width: 6px; height: 6px; border-radius: 50%;
+        background: var(--yellow);
+        box-shadow: 0 0 0 4px rgba(249,168,37,.25);
+        animation: pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.4); } }
+
+    .balance-amount {
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        font-size: clamp(38px, 6vw, 54px);
+        margin-top: 10px;
+        position: relative;
+        z-index: 1;
+    }
+    .balance-amount .cur { font-size: .55em; vertical-align: 4px; margin-right: 4px; opacity: .85; }
+    .balance-updated { margin-top: 8px; font-size: 11px; color: rgba(255,255,255,.72); }
+
+    .withdraw-btn {
+        margin-top: 26px;
+        display: inline-flex; align-items: center; gap: 9px;
+        background: var(--yellow);
+        color: var(--charcoal);
+        border: 0;
+        padding: 14px 26px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 13.5px;
+        box-shadow: 0 10px 22px rgba(249,168,37,.35);
+        transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+        position: relative;
+        z-index: 1;
+    }
+    .withdraw-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(249,168,37,.45); background: #ffb733; }
+    .withdraw-btn:active { transform: translateY(0) scale(.98); }
+    .withdraw-btn svg { width: 17px; height: 17px; }
+
+    /* ── secondary stats ── */
+    .stat-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 18px;
+    }
+    .stat-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px 18px;
+        opacity: 0;
+        transform: translateY(10px);
+        animation: cardIn .5s ease-out forwards;
+    }
+    .stat-card:nth-child(1) { animation-delay: .15s; }
+    .stat-card:nth-child(2) { animation-delay: .22s; }
+    .stat-card:nth-child(3) { animation-delay: .29s; }
+    .stat-card .label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .stat-card .value { font-family: "Playfair Display", serif; font-size: 20px; margin-top: 6px; color: var(--charcoal); }
+    .stat-card.pending .value { color: var(--yellow); }
+
+    /* ── transactions ── */
+    .tx-section { padding: 34px 0 60px; }
+    .tx-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+    .tx-head h2 { font-family: "Playfair Display", serif; font-size: 18px; }
+    .tx-head span { font-size: 11px; color: var(--muted); }
+
+    .tx-list { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .tx-row {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 12px; padding: 14px 18px;
+        border-bottom: 1px solid var(--border);
+        opacity: 0; transform: translateY(8px);
+        animation: cardIn .45s ease-out forwards;
+    }
+    .tx-row:last-child { border-bottom: none; }
+    .tx-row:nth-child(1) { animation-delay: .38s; }
+    .tx-row:nth-child(2) { animation-delay: .44s; }
+    .tx-row:nth-child(3) { animation-delay: .5s; }
+    .tx-row:nth-child(4) { animation-delay: .56s; }
+    .tx-row:nth-child(5) { animation-delay: .62s; }
+
+    .tx-left { display: flex; align-items: center; gap: 12px; }
+    .tx-icon {
+        width: 36px; height: 36px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 15px; flex: none;
+    }
+    .tx-icon.in { background: var(--pale-green); color: var(--green-deep); }
+    .tx-icon.out { background: #fdece7; color: var(--coral); }
+    .tx-title { font-size: 12.5px; font-weight: 600; }
+    .tx-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+    .tx-amount { font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .tx-amount.in { color: var(--green-deep); }
+    .tx-amount.out { color: var(--coral); }
+    .tx-status {
+        font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+        padding: 3px 8px; border-radius: 999px; margin-left: 10px;
+    }
+    .tx-status.done { background: var(--pale-green); color: var(--green-deep); }
+    .tx-status.pending { background: #fff6e0; color: #B8860B; }
+
+    @media (max-width: 640px) {
+        .stat-row { grid-template-columns: 1fr; }
+        .tx-row { flex-wrap: wrap; }
+    }
+
+    /* ── toast (matches site convention) ── */
+    .toast {
+        position: fixed; right: 22px; bottom: 22px; z-index: 150;
+        background: var(--charcoal); color: #fff;
+        padding: 12px 17px; border-radius: 7px;
+        box-shadow: var(--shadow); font-size: 11px;
+        display: none;
+    }
+    .toast.show { display: block; }
+</style>
+</head>
+<body>
+
+    <header class="top-header">
+        <div class="container header-main">
+            <a class="brand" href="#" aria-label="FarmConnect Marketplace">
+                <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+                    <ellipse cx="50" cy="76" rx="37" ry="17" fill="#4CAF50" />
+                    <path d="M20 82 Q50 96 80 82 L80 90 Q50 103 20 90Z" fill="#8D6E63" />
+                    <rect x="47" y="32" width="6" height="44" rx="3" fill="#2E7D32" />
+                    <path d="M50 45 Q28 30 22 10 Q42 18 50 45Z" fill="#43A047" />
+                    <path d="M50 52 Q72 38 76 16 Q56 26 50 52Z" fill="#66BB6A" />
+                    <circle cx="50" cy="22" r="10" fill="#2E7D32" />
+                    <path d="M36 22 Q50 16 64 22" stroke="#1B5E20" stroke-width="3" fill="none" />
+                    <circle cx="62" cy="54" r="3" fill="#F9A825" />
+                    <circle cx="70" cy="48" r="3" fill="#F9A825" />
+                    <circle cx="75" cy="58" r="3" fill="#F9A825" />
+                    <line x1="62" y1="54" x2="70" y2="48" stroke="#F9A825" stroke-width="1.5" />
+                    <line x1="70" y1="48" x2="75" y2="58" stroke="#F9A825" stroke-width="1.5" />
+                </svg>
+                <span><span class="brand-name">FarmConnect</span><span class="brand-tag">Farm to Market Connect</span></span>
+            </a>
+            <a class="back-link" href="index.html">← Back to Marketplace</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-head">
+            <h1>My Wallet</h1>
+            <p>Track your earnings from FarmConnect sales and withdraw to your bank account anytime.</p>
+        </div>
+
+        <div class="balance-wrap">
+            <div class="balance-card">
+                <svg class="balance-leaf" viewBox="0 0 100 100" aria-hidden="true">
+                    <path d="M50 45 Q28 30 22 10 Q42 18 50 45Z" fill="#fff" />
+                    <path d="M50 52 Q72 38 76 16 Q56 26 50 52Z" fill="#fff" />
+                </svg>
+                <div class="balance-label"><span class="dot"></span> Available Balance</div>
+                <div class="balance-amount"><span class="cur">₹</span><span id="balanceValue">0</span></div>
+                <div class="balance-updated">Last updated today, 9:42 AM</div>
+
+                <button class="withdraw-btn" id="withdrawBtn" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+                    Withdraw
+                </button>
+            </div>
+
+            <div class="stat-row">
+                <div class="stat-card">
+                    <div class="label">Total Earned</div>
+                    <div class="value">₹1,84,650</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Total Withdrawn</div>
+                    <div class="value">₹1,52,000</div>
+                </div>
+                <div class="stat-card pending">
+                    <div class="label">Pending Payout</div>
+                    <div class="value">₹4,200</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tx-section">
+            <div class="tx-head">
+                <h2>Recent Transactions</h2>
+                <span>Last 5</span>
+            </div>
+            <div class="tx-list">
+                <div class="tx-row">
+                    <div class="tx-left">
+                        <div class="tx-icon in">↓</div>
+                        <div><div class="tx-title">Order #FC1042 payment</div><div class="tx-sub">Basmati Rice · 40kg</div></div>
+                    </div>
+                    <div><span class="tx-amount in">+₹3,440</span><span class="tx-status done">Done</span></div>
+                </div>
+                <div class="tx-row">
+                    <div class="tx-left">
+                        <div class="tx-icon out">↑</div>
+                        <div><div class="tx-title">Withdrawal to bank ••1234</div><div class="tx-sub">Yesterday, 6:18 PM</div></div>
+                    </div>
+                    <div><span class="tx-amount out">−₹15,000</span><span class="tx-status done">Done</span></div>
+                </div>
+                <div class="tx-row">
+                    <div class="tx-left">
+                        <div class="tx-icon in">↓</div>
+                        <div><div class="tx-title">Order #FC1039 payment</div><div class="tx-sub">Alphonso Mangoes · 25kg</div></div>
+                    </div>
+                    <div><span class="tx-amount in">+₹4,200</span><span class="tx-status pending">Pending</span></div>
+                </div>
+                <div class="tx-row">
+                    <div class="tx-left">
+                        <div class="tx-icon in">↓</div>
+                        <div><div class="tx-title">Order #FC1031 payment</div><div class="tx-sub">Whole Wheat Flour · 60kg</div></div>
+                    </div>
+                    <div><span class="tx-amount in">+₹2,520</span><span class="tx-status done">Done</span></div>
+                </div>
+                <div class="tx-row">
+                    <div class="tx-left">
+                        <div class="tx-icon out">↑</div>
+                        <div><div class="tx-title">Withdrawal to bank ••1234</div><div class="tx-sub">5 days ago</div></div>
+                    </div>
+                    <div><span class="tx-amount out">−₹22,500</span><span class="tx-status done">Done</span></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // count up the balance on load
+        (function () {
+            const el = document.getElementById("balanceValue");
+            const target = 32650;
+            const duration = 900;
+            const start = performance.now();
+            function tick(now) {
+                const p = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = Math.round(target * eased).toLocaleString("en-IN");
+                if (p < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        })();
+
+        function showToast(message) {
+            const t = document.getElementById("toast");
+            t.textContent = message;
+            t.classList.add("show");
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+        }
+
+        document.getElementById("withdrawBtn").onclick = () => {
+            showToast("Withdrawal will be connected later");
+        };
+    </script>
+</body>
+</html>

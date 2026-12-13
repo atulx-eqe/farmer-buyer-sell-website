@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriConnect – Create Account</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-deep:   #2E7D32;
+      --green-fresh:  #66BB6A;
+      --cream:        #FFFDF5;
+      --yellow:       #F9A825;
+      --charcoal:     #26332A;
+      --pale-green:   #E8F5E9;
+      --border:       #C8E6C9;
+      --muted:        #6B7C6E;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--cream);
+      font-family: 'Inter', sans-serif;
+      color: var(--charcoal);
+    }
+
+    .page {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+    }
+
+    /* ── Left Panel ── */
+    .left {
+      position: relative;
+      background: linear-gradient(165deg, #1B5E20 0%, #2E7D32 55%, #388E3C 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 56px 52px;
+    }
+    .left::before {
+      content: '';
+      position: absolute;
+      top: -100px; left: -100px;
+      width: 380px; height: 380px;
+      background: rgba(102,187,106,0.14);
+      border-radius: 50%;
+    }
+    .left::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -60px;
+      width: 280px; height: 280px;
+      background: rgba(249,168,37,0.1);
+      border-radius: 50%;
+    }
+
+    .left-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .left-logo .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: #fff;
+    }
+    .left-logo .tagline {
+      font-size: 11px;
+      color: var(--green-fresh);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .steps-block {
+      position: relative;
+      z-index: 1;
+    }
+    .steps-block .section-label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .steps-block .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 28px; height: 2px;
+      background: var(--yellow);
+    }
+    .steps-block h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 36px;
+    }
+    .steps-block h2 em { font-style: normal; color: var(--green-fresh); }
+
+    .steps-list { display: flex; flex-direction: column; gap: 20px; }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .step-badge {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      border: 1.5px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green-fresh);
+      flex-shrink: 0;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .step-badge.active {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: #26332A;
+    }
+    .step-badge.done {
+      background: var(--green-fresh);
+      border-color: var(--green-fresh);
+      color: #fff;
+    }
+    .step-text .title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+    .step-text .desc {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .left-footer {
+      position: relative;
+      z-index: 1;
+      font-size: 12px;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* ── Right Panel ── */
+    .right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 80px;
+      background: var(--cream);
+    }
+
+    .form-card {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    /* ── STEP PANELS ── */
+    .step-panel { display: none; }
+    .step-panel.active { display: block; }
+
+    /* Progress bar */
+    .progress-bar {
+      height: 3px;
+      background: var(--border);
+      border-radius: 3px;
+      margin-bottom: 36px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green-deep), var(--green-fresh));
+      border-radius: 3px;
+      transition: width 0.5s ease;
+    }
+
+    .step-heading .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green-deep);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .step-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+    }
+    .step-heading p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    /* Fields */
+    .field { margin-bottom: 20px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+    .input-wrap { position: relative; }
+    .input-wrap .icon {
+      position: absolute;
+      left: 16px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .input-wrap input {
+      width: 100%;
+      padding: 13px 14px 13px 44px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--charcoal);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input-wrap input::placeholder { color: #b0bdb2; }
+    .input-wrap input:focus {
+      border-color: var(--green-deep);
+      box-shadow: 0 0 0 3px rgba(46,125,50,0.1);
+    }
+    .input-wrap input.error { border-color: #e53935; }
+    .input-wrap input.success { border-color: var(--green-fresh); }
+    .field-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+    .field-note.error-note { color: #e53935; }
+    .field-note.success-note { color: var(--green-deep); }
+
+    .eye-btn {
+      position: absolute;
+      right: 14px; top: 50%;
+      transform: translateY(-50%);
+      background: none; border: none;
+      cursor: pointer; color: var(--muted);
+      padding: 4px;
+      display: flex;
+    }
+    .eye-btn:hover { color: var(--green-deep); }
+
+    /* Password strength */
+    .strength-row {
+      display: flex;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .strength-bar {
+      flex: 1; height: 3px;
+      border-radius: 3px;
+      background: var(--border);
+      transition: background 0.3s;
+    }
+    .strength-label {
+      font-size: 11px;
+      margin-top: 5px;
+      color: var(--muted);
+    }
+
+    /* Terms row */
+    .terms-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 24px;
+      margin-top: 4px;
+    }
+    .terms-row input[type="checkbox"] {
+      width: 15px; height: 15px;
+      accent-color: var(--green-deep);
+      margin-top: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .terms-row span {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .terms-row a { color: var(--green-deep); text-decoration: none; font-weight: 500; }
+    .terms-row a:hover { text-decoration: underline; }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      padding: 15px;
+      background: var(--green-deep);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .btn-primary:hover {
+      background: #256427;
+      box-shadow: 0 6px 20px rgba(46,125,50,0.3);
+    }
+    .btn-primary:active { transform: translateY(1px); }
+    .btn-primary:disabled {
+      background: #9CBF9E;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .login-row {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .login-row a { color: var(--green-deep); font-weight: 600; text-decoration: none; }
+    .login-row a:hover { text-decoration: underline; }
+
+    /* ── OTP Panel ── */
+    .otp-header-icon {
+      width: 64px; height: 64px;
+      background: var(--pale-green);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      border: 1.5px solid var(--border);
+    }
+
+    .otp-email-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--pale-green);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--green-deep);
+      margin-bottom: 28px;
+    }
+
+    .otp-boxes {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-start;
+      margin-bottom: 10px;
+    }
+    .otp-box {
+      width: 56px; height: 60px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--charcoal);
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+      caret-color: var(--green-deep);
+    }
+    .otp-box:focus {
+      border-color: var(--green-deep);
+      box-shadow: 0 0 0 3px rgba(46,125,50,0.12);
+      transform: translateY(-2px);
+    }
+    .otp-box.filled {
+      border-color: var(--green-fresh);
+      background: var(--pale-green);
+      color: var(--green-deep);
+    }
+    .otp-box.error-box {
+      border-color: #e53935;
+      background: #fff8f8;
+      animation: shake 0.35s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25%       { transform: translateX(-4px); }
+      75%       { transform: translateX(4px); }
+    }
+
+    .otp-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .resend-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .resend-btn {
+      background: none;
+      border: none;
+      color: var(--green-deep);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+    .resend-btn:disabled { color: var(--muted); cursor: not-allowed; }
+    .resend-btn:hover:not(:disabled) { text-decoration: underline; }
+    .countdown {
+      font-variant-numeric: tabular-nums;
+      color: var(--charcoal);
+      font-weight: 600;
+    }
+
+    /* Success panel */
+    .success-panel { text-align: center; }
+    .success-icon {
+      width: 80px; height: 80px;
+      background: var(--pale-green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      border: 3px solid var(--green-fresh);
+    }
+    .success-icon svg { animation: pop 0.5s cubic-bezier(0.34,1.56,0.64,1) both; }
+    @keyframes pop {
+      from { transform: scale(0) rotate(-20deg); opacity: 0; }
+      to   { transform: scale(1) rotate(0deg);   opacity: 1; }
+    }
+    .success-panel h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: var(--charcoal);
+      margin-bottom: 10px;
+    }
+    .success-panel p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 30px; right: 30px;
+      background: var(--charcoal);
+      color: #fff;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+      z-index: 999;
+    }
+    .toast.show { display: flex; animation: slide-up 0.3s ease; }
+    @keyframes slide-up {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .toast .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green-fresh); }
+
+    /* Floating left logo */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-5px); }
+    }
+    .float { animation: float 4s ease-in-out infinite; }
+
+    /* ── Already-registered modal ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(38,51,42,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+    .modal-overlay.show {
+      display: flex;
+      animation: fade-in 0.2s ease;
+    }
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 36px 32px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      animation: pop 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    .modal-icon {
+      width: 60px; height: 60px;
+      background: #FFF3E0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      border: 3px solid var(--yellow);
+    }
+    .modal-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--charcoal);
+      margin-bottom: 10px;
+    }
+    .modal-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 26px;
+    }
+    .modal-card p strong { color: var(--charcoal); }
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .modal-btn-primary {
+      width: 100%;
+      padding: 13px;
+      background: var(--green-deep);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .modal-btn-primary:hover { background: #256427; }
+    .modal-btn-secondary {
+      width: 100%;
+      padding: 13px;
+      background: none;
+      color: var(--muted);
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .modal-btn-secondary:hover { color: var(--charcoal); }
+
+    /* Back button */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      margin-bottom: 24px;
+      padding: 0;
+      transition: color 0.2s;
+    }
+    .back-btn:hover { color: var(--green-deep); }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ── LEFT ── -->
+  <div class="left">
+    <div class="left-logo">
+      <svg class="float" width="48" height="48" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="50" cy="75" rx="38" ry="18" fill="#4CAF50" opacity="0.7"/>
+        <path d="M20 82 Q50 96 80 82 L80 90 Q50 104 20 90Z" fill="#8D6E63" opacity="0.8"/>
+        <rect x="47" y="32" width="6" height="44" rx="3" fill="#2E7D32"/>
+        <path d="M50 45 Q28 30 22 10 Q42 18 50 45Z" fill="#43A047"/>
+        <path d="M50 52 Q72 38 76 16 Q56 26 50 52Z" fill="#66BB6A"/>
+        <circle cx="50" cy="22" r="10" fill="#2E7D32"/>
+        <path d="M36 22 Q50 16 64 22" stroke="#1B5E20" stroke-width="3" fill="none"/>
+        <circle cx="62" cy="54" r="3" fill="#F9A825"/>
+        <circle cx="70" cy="48" r="3" fill="#F9A825"/>
+        <circle cx="75" cy="58" r="3" fill="#F9A825"/>
+        <line x1="62" y1="54" x2="70" y2="48" stroke="#F9A825" stroke-width="1.5"/>
+        <line x1="70" y1="48" x2="75" y2="58" stroke="#F9A825" stroke-width="1.5"/>
+      </svg>
+      <div>
+        <div class="brand" style="font-family:'Playfair Display',serif;font-size:22px;color:#fff;">AgriConnect</div>
+        <div class="tagline" style="font-size:11px;color:#66BB6A;letter-spacing:.12em;text-transform:uppercase;margin-top:3px;">Smart Farming</div>
+      </div>
+    </div>
+
+    <div class="steps-block">
+      <div class="section-label">Getting started</div>
+      <h2>Join the future of <em>smart agriculture</em></h2>
+
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-badge active" id="badge-1">1</div>
+          <div class="step-text">
+            <div class="title">Create your account</div>
+            <div class="desc">Set up email &amp; secure password</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-badge" id="badge-2">2</div>
+          <div class="step-text">
+            <div class="title">Verify your email</div>
+            <div class="desc">Enter the 6-digit code we send you</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-badge" id="badge-3">3</div>
+          <div class="step-text">
+            <div class="title">Set up your farm</div>
+            <div class="desc">Add fields, crops &amp; preferences</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="left-footer">
+      © 2025 AgriConnect. All rights reserved.
+    </div>
+  </div>
+
+  <!-- ── RIGHT ── -->
+  <div class="right">
+    <div class="form-card">
+
+      <!-- Progress -->
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width: 33%"></div>
+      </div>
+
+      <!-- ── STEP 1: Register ── -->
+      <div class="step-panel active" id="step-1">
+        <div class="step-heading">
+          <div class="eyebrow">Step 1 of 2</div>
+          <h2>Create your account</h2>
+          <p>Already growing with us? <a href="login.html" style="color:var(--green-deep);font-weight:600;text-decoration:none;">Sign in here.</a></p>
+        </div>
+
+        <div class="field">
+          <label>Full Name</label>
+          <div class="input-wrap">
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+            <input type="text" id="reg-name" placeholder="Ravi Kumar" autocomplete="name" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <input type="email" id="reg-email" placeholder="ravi@myfarm.in" autocomplete="email"
+              oninput="validateEmail(this)" />
+          </div>
+          <div class="field-note" id="email-note"></div>
+        </div>
+
+        <div class="field">
+          <label>Password</label>
+          <div class="input-wrap">
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0110 0v4"/>
+            </svg>
+            <input type="password" id="reg-password" placeholder="Min. 8 characters"
+              autocomplete="new-password" oninput="checkStrength(this)" />
+            <button class="eye-btn" onclick="togglePwd('reg-password', this)" aria-label="Toggle password">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <div class="strength-row" id="strength-bars">
+            <div class="strength-bar" id="sb1"></div>
+            <div class="strength-bar" id="sb2"></div>
+            <div class="strength-bar" id="sb3"></div>
+            <div class="strength-bar" id="sb4"></div>
+          </div>
+          <div class="strength-label" id="strength-label">Enter a password to see strength</div>
+        </div>
+
+        <div class="field">
+          <label>Confirm Password</label>
+          <div class="input-wrap">
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0110 0v4"/>
+            </svg>
+            <input type="password" id="reg-confirm" placeholder="Repeat password"
+              autocomplete="new-password" oninput="checkMatch(this)" />
+          </div>
+          <div class="field-note" id="confirm-note"></div>
+        </div>
+
+        <div class="terms-row">
+          <input type="checkbox" id="terms-check" />
+          <span>I agree to AgriConnect's <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>. I consent to receiving farm alerts by email.</span>
+        </div>
+
+        <button class="btn-primary" onclick="goToOTP()">Send Verification Code</button>
+
+        <div class="login-row">
+          Already have an account? <a href="login.html">Sign in →</a>
+        </div>
+      </div>
+
+      <!-- ── STEP 2: OTP ── -->
+      <div class="step-panel" id="step-2">
+        <button class="back-btn" onclick="goBack()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+          Back
+        </button>
+
+        <div class="otp-header-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.09 2.18 2 2 0 012.09 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/>
+          </svg>
+        </div>
+
+        <div class="step-heading">
+          <div class="eyebrow">Step 2 of 2 — Verify Email</div>
+          <h2>Check your inbox</h2>
+          <p>We sent a 6-digit code to</p>
+        </div>
+
+        <div class="otp-email-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <span id="otp-email-display">your@email.com</span>
+        </div>
+
+        <div class="otp-boxes" id="otp-container">
+          <input class="otp-box" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" id="otp0" />
+          <input class="otp-box" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" id="otp1" />
+          <input class="otp-box" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" id="otp2" />
+          <input class="otp-box" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" id="otp3" />
+          <input class="otp-box" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" id="otp4" />
+          <input class="otp-box" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" id="otp5" />
+        </div>
+
+        <div class="otp-note" id="otp-feedback">Enter the 6 digits above — expires in 10 minutes.</div>
+
+        <div class="resend-row">
+          Didn't receive it?
+          <button class="resend-btn" id="resend-btn" onclick="resendOTP()" disabled>
+            Resend code
+          </button>
+          <span>in <span class="countdown" id="countdown">30s</span></span>
+        </div>
+
+        <button class="btn-primary" id="verify-btn" onclick="verifyOTP()">Verify &amp; Activate Account</button>
+
+        <div class="login-row" style="margin-top:20px;">
+          Wrong email? <a href="#" onclick="goBack(); return false;">Change it here</a>
+        </div>
+      </div>
+
+      <!-- ── STEP 3: Success ── -->
+      <div class="step-panel" id="step-3">
+        <div class="success-panel">
+          <div class="success-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2.5">
+              <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <h2>Account verified!</h2>
+          <p>Welcome to AgriConnect, <strong id="success-name">Farmer</strong>.<br/>Your account is ready to go.</p>
+          <button class="btn-primary" onclick="window.location.href='index.html'">
+            Continue to AgriConnect →
+          </button>
+          <div class="login-row" style="margin-top:18px;">
+            <a href="login.html">← Back to login</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast">
+  <div class="dot"></div>
+  <span id="toast-msg"></span>
+</div>
+
+<!-- ── Already-registered modal ── -->
+<div class="modal-overlay" id="already-registered-modal">
+  <div class="modal-card">
+    <div class="modal-icon">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F9A825" stroke-width="2">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+        <polyline points="22,6 12,13 2,6"/>
+      </svg>
+    </div>
+    <h3>Email already registered</h3>
+    <p>An account already exists for <strong id="modal-email"></strong>. Sign in instead, or use a different email to create a new account.</p>
+    <div class="modal-actions">
+      <button class="modal-btn-primary" onclick="window.location.href='login.html'">Click here to login</button>
+      <button class="modal-btn-secondary" onclick="closeAlreadyRegisteredModal()">Use a different email</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  /* ══════════════════════════════════════════════════
+     SUPABASE CONFIG — replace with your project values
+     (Project Settings → API in your Supabase dashboard)
+     ══════════════════════════════════════════════════ */
+  const SUPABASE_URL = 'https://xxaehxzsgxrihsbxkspg.supabase.co';       // e.g. https://xxxxxxxx.supabase.co
+  const SUPABASE_ANON_KEY = 'sb_publishable_Ra5Nss03lCI4Sj5ynl5yWg_SlA0zFqj';     // the "anon public" key
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  /* ── Utilities ── */
+  const $ = id => document.getElementById(id);
+  let countdownTimer;
+  let pendingEmail = '';   // holds the email currently awaiting OTP verification
+
+  /* ── Already-logged-in guard ── */
+  // If the person already has a valid session, there's no reason to show
+  // them the registration form — send them straight to the app.
+  (async () => {
+    const { data } = await supabaseClient.auth.getSession();
+    if (data && data.session) {
+      window.location.href = 'index.html';
+    }
+  })();
+
+  /* ── Already-registered modal ── */
+  function openAlreadyRegisteredModal(email) {
+    $('modal-email').textContent = email;
+    $('already-registered-modal').classList.add('show');
+  }
+  function closeAlreadyRegisteredModal() {
+    $('already-registered-modal').classList.remove('show');
+  }
+
+  function showToast(msg, color) {
+    const t = $('toast');
+    $('toast-msg').textContent = msg;
+    t.querySelector('.dot').style.background = color || '#66BB6A';
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  /* ── Password toggle ── */
+  function togglePwd(inputId, btn) {
+    const inp = $(inputId);
+    const isText = inp.type === 'text';
+    inp.type = isText ? 'password' : 'text';
+    btn.querySelector('svg').innerHTML = isText
+      ? `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>`
+      : `<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/>
+         <path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/>
+         <line x1="1" y1="1" x2="23" y2="23"/>`;
+  }
+
+  /* ── Email validation ── */
+  function validateEmail(inp) {
+    const note = $('email-note');
+    const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim());
+    if (inp.value.length === 0) { note.textContent = ''; inp.className = ''; return; }
+    if (valid) {
+      inp.classList.remove('error'); inp.classList.add('success');
+      note.className = 'field-note success-note'; note.textContent = '✓ Looks good';
+    } else {
+      inp.classList.remove('success'); inp.classList.add('error');
+      note.className = 'field-note error-note'; note.textContent = 'Enter a valid email address.';
+    }
+  }
+
+  /* ── Password strength ── */
+  function checkStrength(inp) {
+    const val = inp.value;
+    let score = 0;
+    if (val.length >= 8) score++;
+    if (/[A-Z]/.test(val)) score++;
+    if (/[0-9]/.test(val)) score++;
+    if (/[^A-Za-z0-9]/.test(val)) score++;
+
+    const colors = ['#e53935','#FF7043','#FFA726','#66BB6A'];
+    const labels = ['Too weak','Fair','Good','Strong 🌿'];
+    const bars = [1,2,3,4].map(i => $('sb'+i));
+    bars.forEach((b, i) => b.style.background = i < score ? colors[score-1] : 'var(--border)');
+    $('strength-label').textContent = val.length ? labels[score-1] || 'Too weak' : 'Enter a password to see strength';
+    $('strength-label').style.color = score ? colors[score-1] : 'var(--muted)';
+  }
+
+  /* ── Confirm match ── */
+  function checkMatch(inp) {
+    const note = $('confirm-note');
+    const match = inp.value === $('reg-password').value;
+    if (inp.value.length === 0) { note.textContent = ''; return; }
+    note.className = match ? 'field-note success-note' : 'field-note error-note';
+    note.textContent = match ? '✓ Passwords match' : 'Passwords do not match.';
+    inp.classList.toggle('error', !match);
+    inp.classList.toggle('success', match);
+  }
+
+  /* ── Go to OTP ── */
+  async function goToOTP() {
+    const name  = $('reg-name').value.trim();
+    const email = $('reg-email').value.trim();
+    const pwd   = $('reg-password').value;
+    const conf  = $('reg-confirm').value;
+    const terms = $('terms-check').checked;
+
+    if (!name)  { showToast('Please enter your name.', '#F9A825'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Enter a valid email.', '#F9A825'); return; }
+    if (pwd.length < 8) { showToast('Password must be at least 8 characters.', '#F9A825'); return; }
+    if (pwd !== conf)   { showToast('Passwords do not match.', '#F9A825'); return; }
+    if (!terms)         { showToast('Please accept the terms to continue.', '#F9A825'); return; }
+
+    const submitBtn = document.querySelector('#step-1 .btn-primary');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending code…';
+
+    // Create the auth user in Supabase. This also fires the "Confirm signup"
+    // email (configured as a 6-digit OTP in the Supabase dashboard) and, via
+    // the on_auth_user_created trigger, inserts a row into public.profiles.
+    const { data, error } = await supabaseClient.auth.signUp({
+      email: email,
+      password: pwd,
+      options: {
+        data: { full_name: name }   // becomes raw_user_meta_data.full_name
+      }
+    });
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send Verification Code';
+
+    if (error) {
+      showToast(error.message || 'Could not create account.', '#e53935');
+      return;
+    }
+
+    // Supabase returns a "successful" response even for an email that's
+    // already registered (to avoid leaking which emails exist) — but the
+    // identities array comes back empty in that case. Catch it here and
+    // show a popup instead of pretending we sent a new code.
+    if (data && data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+      openAlreadyRegisteredModal(email);
+      return;
+    }
+
+    pendingEmail = email;
+
+    // Animate transition
+    $('step-1').classList.remove('active');
+    $('step-2').classList.add('active');
+    $('progress-fill').style.width = '66%';
+    $('otp-email-display').textContent = email;
+    $('success-name').textContent = name.split(' ')[0];
+
+    // Update sidebar badges
+    $('badge-1').className = 'step-badge done';
+    $('badge-1').innerHTML = '✓';
+    $('badge-2').className = 'step-badge active';
+
+    startCountdown();
+    setTimeout(() => $('otp0').focus(), 200);
+    showToast(`Code sent to ${email} 📬`);
+  }
+
+  /* ── Back ── */
+  function goBack() {
+    $('step-2').classList.remove('active');
+    $('step-1').classList.add('active');
+    $('progress-fill').style.width = '33%';
+    $('badge-2').className = 'step-badge';
+    $('badge-2').textContent = '2';
+    $('badge-1').className = 'step-badge active';
+    $('badge-1').innerHTML = '1';
+    clearInterval(countdownTimer);
+    resetOTP();
+  }
+
+  /* ── OTP input ── */
+  document.addEventListener('DOMContentLoaded', () => {
+    const boxes = Array.from({length: 6}, (_, i) => $('otp'+i));
+    boxes.forEach((box, i) => {
+      box.addEventListener('input', e => {
+        const val = e.target.value.replace(/[^0-9]/g,'');
+        e.target.value = val;
+        box.classList.toggle('filled', val.length > 0);
+        if (val && i < 5) boxes[i+1].focus();
+        checkAutoVerify(boxes);
+      });
+      box.addEventListener('keydown', e => {
+        if (e.key === 'Backspace' && !box.value && i > 0) {
+          boxes[i-1].value = '';
+          boxes[i-1].classList.remove('filled');
+          boxes[i-1].focus();
+        }
+      });
+      box.addEventListener('paste', e => {
+        e.preventDefault();
+        const paste = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g,'').slice(0,6);
+        paste.split('').forEach((ch, j) => {
+          if (boxes[j]) { boxes[j].value = ch; boxes[j].classList.add('filled'); }
+        });
+        boxes[Math.min(paste.length, 5)].focus();
+        checkAutoVerify(boxes);
+      });
+    });
+  });
+
+  function checkAutoVerify(boxes) {
+    const code = boxes.map(b => b.value).join('');
+    if (code.length === 6) {
+      setTimeout(() => verifyOTP(), 300);
+    }
+  }
+
+  function getOTPValue() {
+    return Array.from({length:6}, (_,i) => $('otp'+i).value).join('');
+  }
+
+  function resetOTP() {
+    for (let i = 0; i < 6; i++) {
+      $('otp'+i).value = '';
+      $('otp'+i).className = 'otp-box';
+    }
+    $('otp-feedback').textContent = 'Enter the 6 digits above — expires in 10 minutes.';
+    $('otp-feedback').style.color = 'var(--muted)';
+  }
+
+  /* ── Verify OTP ── */
+  async function verifyOTP() {
+    const code = getOTPValue();
+    if (code.length < 6) { showToast('Enter all 6 digits.', '#F9A825'); return; }
+
+    const btn = $('verify-btn');
+    btn.disabled = true;
+    btn.textContent = 'Verifying…';
+
+    const { data, error } = await supabaseClient.auth.verifyOtp({
+      email: pendingEmail,
+      token: code,
+      type: 'signup'
+    });
+
+    btn.disabled = false;
+    btn.textContent = 'Verify & Activate Account';
+
+    if (error) {
+      for (let i = 0; i < 6; i++) $('otp'+i).classList.add('error-box');
+      setTimeout(() => { for (let i = 0; i < 6; i++) $('otp'+i).classList.remove('error-box'); }, 600);
+      $('otp-feedback').textContent = '✗ Incorrect code. Try again or request a new one.';
+      $('otp-feedback').style.color = '#e53935';
+      showToast(error.message || 'Invalid code. Check and retry.', '#e53935');
+      return;
+    }
+
+    clearInterval(countdownTimer);
+    $('step-2').classList.remove('active');
+    $('step-3').classList.add('active');
+    $('progress-fill').style.width = '100%';
+    $('badge-2').className = 'step-badge done';
+    $('badge-2').innerHTML = '✓';
+    $('badge-3').className = 'step-badge active';
+    showToast('Email verified! 🌿 Welcome to AgriConnect.');
+  }
+
+  /* ── Countdown ── */
+  function startCountdown() {
+    clearInterval(countdownTimer);
+    let sec = 30;
+    $('countdown').textContent = sec + 's';
+    $('resend-btn').disabled = true;
+    countdownTimer = setInterval(() => {
+      sec--;
+      $('countdown').textContent = sec + 's';
+      if (sec <= 0) {
+        clearInterval(countdownTimer);
+        $('resend-btn').disabled = false;
+        $('countdown').textContent = '';
+        $('countdown').previousSibling && ($('countdown').parentNode.lastChild.textContent = '');
+        $('resend-btn').parentNode.querySelector('span').innerHTML = '';
+      }
+    }, 1000);
+  }
+
+  async function resendOTP() {
+    resetOTP();
+    startCountdown();
+    setTimeout(() => $('otp0').focus(), 200);
+
+    const { error } = await supabaseClient.auth.resend({
+      type: 'signup',
+      email: pendingEmail
+    });
+
+    if (error) {
+      showToast(error.message || 'Could not resend code.', '#e53935');
+    } else {
+      showToast('New code sent! Check your inbox. 📬');
+    }
+  }
+</script>
+</body>
+</html>

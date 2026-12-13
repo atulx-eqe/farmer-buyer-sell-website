@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings — FarmConnect</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-deep:#2E7D32;
+  --green-dark:#245F27;
+  --green-fresh:#66BB6A;
+  --cream:#FFFDF5;
+  --yellow:#F9A825;
+  --charcoal:#26332A;
+  --muted:#6B7C6E;
+  --pale-green:#E8F5E9;
+  --border:#C8E6C9;
+  --white:#fff;
+  --line:#e6eee7;
+  --red:#c94b45;
+  --red-pale:#fff0ee;
+  --shadow:0 8px 24px rgba(38,51,42,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:#fafbf8;color:var(--charcoal);font-size:14px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,calc(100% - 40px));margin:auto}
+
+/* Header (matches marketplace) */
+.top-header{background:var(--cream);border-bottom:1px solid var(--border)}
+.header-main{min-height:72px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;flex:none}
+.brand-name{font-family:"Playfair Display",serif;color:var(--green-deep);font-size:19px;line-height:1;display:inline-block}
+.brand-tag{display:block;margin-top:4px;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.back-link{height:38px;display:inline-flex;align-items:center;gap:7px;padding:0 14px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--green-deep);font-size:12px;font-weight:600;transition:.18s}
+.back-link:hover{background:var(--pale-green)}
+.header-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.profile-trigger{min-width:58px;height:44px;border:0;background:transparent;color:var(--charcoal);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:9px;font-weight:500;position:relative}
+.profile-trigger:hover{color:var(--green-deep)}
+.profile-avatar{width:29px;height:29px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--green-deep);color:#fff;font-size:10px;font-weight:700;border:2px solid #fff;box-shadow:0 0 0 1px var(--border)}
+.profile-panel{position:absolute;right:20px;top:66px;width:290px;z-index:120;background:var(--cream);border:1px solid var(--border);border-radius:12px;box-shadow:0 18px 50px rgba(38,51,42,.18);display:none;overflow:hidden}
+.profile-panel.show{display:block}
+.profile-panel-head{padding:16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;background:#fff}
+.profile-panel-avatar{width:46px;height:46px;border-radius:50%;background:var(--green-deep);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px var(--border)}
+.profile-panel-head h3{font-size:13px;margin-bottom:2px}
+.profile-panel-head p{font-size:10px;color:var(--muted)}
+.profile-menu{padding:7px}
+.profile-menu button{width:100%;border:0;background:transparent;border-radius:7px;padding:10px 11px;display:flex;align-items:center;gap:10px;text-align:left;color:var(--charcoal);font-size:11px}
+.profile-menu button:hover{background:var(--pale-green);color:var(--green-deep)}
+.profile-menu .menu-icon{width:18px;text-align:center;font-size:14px}
+.profile-divider{height:1px;background:var(--line);margin:5px 0}
+.profile-logout{color:var(--red)!important}
+.profile-logout:hover{background:var(--red-pale)!important}
+
+/* Page head */
+main{padding:28px 0 70px}
+.breadcrumb{font-size:11px;color:var(--muted);margin-bottom:18px}
+.breadcrumb a:hover{color:var(--green-deep)}
+.breadcrumb strong{color:var(--green-deep)}
+.settings-head{margin-bottom:24px}
+.settings-head h1{font-family:"Playfair Display",serif;font-size:30px}
+.settings-head p{font-size:12px;color:var(--muted);margin-top:6px}
+
+/* Layout */
+.settings-grid{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start}
+.settings-nav{background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px;position:sticky;top:20px}
+.settings-nav button{width:100%;display:flex;align-items:center;gap:10px;border:0;background:transparent;border-radius:7px;padding:11px 12px;font-size:12px;font-weight:600;color:var(--charcoal);text-align:left;transition:.16s}
+.settings-nav button .nav-icon{width:18px;text-align:center;font-size:13px;color:var(--muted)}
+.settings-nav button:hover{background:var(--pale-green);color:var(--green-deep)}
+.settings-nav button.active{background:var(--green-deep);color:#fff}
+.settings-nav button.active .nav-icon{color:#fff}
+.settings-nav .nav-divider{height:1px;background:var(--line);margin:7px 4px}
+.settings-nav button.danger{color:var(--red)}
+.settings-nav button.danger:hover{background:var(--red-pale)}
+.settings-nav button.danger.active{background:var(--red);color:#fff}
+.settings-nav button.danger.active .nav-icon{color:#fff}
+
+.panel{display:none;background:#fff;border:1px solid var(--border);border-radius:10px;animation:panelIn .32s cubic-bezier(.22,.9,.32,1)}
+.panel.active{display:block}
+@keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.panel-head{padding:19px 22px;border-bottom:1px solid var(--line)}
+.panel-head h2{font-family:"Playfair Display",serif;font-size:20px}
+.panel-head p{font-size:11px;color:var(--muted);margin-top:4px}
+.panel-body{padding:22px}
+.panel-foot{padding:15px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;background:#fcfdfa;border-radius:0 0 10px 10px}
+
+/* Form fields (matches marketplace) */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field.full{grid-column:1/-1}
+.field label{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;color:var(--charcoal)}
+.field input,.field select{width:100%;border:1px solid var(--border);border-radius:6px;background:#fff;padding:10px 11px;outline:none;color:var(--charcoal);font-size:12px;transition:.16s}
+.field input:hover,.field select:hover{border-color:var(--green-fresh)}
+.field input:focus,.field select:focus{border-color:var(--green-deep);box-shadow:0 0 0 3px rgba(46,125,50,.08)}
+.form-note{font-size:10.5px;color:var(--muted);line-height:1.6}
+
+.setting-group + .setting-group{margin-top:26px}
+.setting-group h3{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:2px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.setting-row:last-child{border-bottom:0}
+.setting-row-text strong{display:block;font-size:12.5px;margin-bottom:3px;font-weight:600}
+.setting-row-text span{font-size:10.5px;color:var(--muted)}
+
+/* Toggle switch */
+.switch{position:relative;display:inline-block;width:42px;height:24px;flex:none}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch .track{position:absolute;inset:0;background:#d6e0d7;border-radius:20px;transition:.2s;cursor:pointer}
+.switch .track:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch input:checked + .track{background:var(--green-deep)}
+.switch input:checked + .track:before{transform:translateX(18px)}
+.switch input:disabled + .track{opacity:.55;cursor:not-allowed}
+
+/* Pill choice (radio-style) */
+.pill-choice{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.pill-choice .pill{border:1px solid var(--border);border-radius:20px;padding:9px 15px;font-size:11px;color:var(--charcoal);cursor:pointer;transition:.16s;font-weight:600}
+.pill-choice .pill input{display:none}
+.pill-choice .pill:hover{border-color:var(--green-fresh)}
+.pill-choice .pill.active{background:var(--green-deep);border-color:var(--green-deep);color:#fff}
+
+/* Profile summary card */
+.profile-summary{display:flex;align-items:center;gap:14px;padding:16px;background:var(--pale-green);border:1px solid var(--border);border-radius:8px;margin-bottom:20px}
+.profile-summary-avatar{width:54px;height:54px;border-radius:50%;background:var(--green-deep);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex:none}
+.profile-summary h3{font-size:14px;margin-bottom:2px}
+.profile-summary p{font-size:11px;color:var(--muted)}
+.role-badge{display:inline-block;margin-top:6px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#fff;border:1px solid var(--border);border-radius:20px;padding:3px 9px;color:var(--green-deep)}
+.profile-summary-link{margin-left:auto;font-size:11px;font-weight:700;color:var(--green-deep);white-space:nowrap}
+.profile-summary-link:hover{text-decoration:underline}
+
+/* Buttons */
+.btn-primary{height:40px;padding:0 20px;border:0;border-radius:7px;background:var(--green-deep);color:#fff;font-weight:700;font-size:12px;transition:.16s}
+.btn-primary:hover{background:var(--green-dark)}
+.btn-ghost{height:40px;padding:0 16px;border:1px solid var(--border);border-radius:7px;background:#fff;color:var(--charcoal);font-weight:600;font-size:12px;transition:.16s}
+.btn-ghost:hover{background:var(--pale-green)}
+
+/* Security */
+.session-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);gap:14px}
+.session-row:last-child{border-bottom:0}
+.session-device{font-size:12px;font-weight:600}
+.session-meta{font-size:10px;color:var(--muted);margin-top:3px}
+.session-current{display:inline-block;margin-left:8px;font-size:8px;font-weight:700;color:var(--green-deep);background:var(--pale-green);border-radius:10px;padding:2px 8px;text-transform:uppercase;letter-spacing:.03em}
+.session-logout{border:1px solid var(--border);background:#fff;color:var(--red);height:31px;padding:0 12px;border-radius:6px;font-size:10px;font-weight:700;flex:none}
+.session-logout:hover{background:var(--red-pale)}
+
+/* Danger zone */
+.danger-card{border:1px solid #f1c6c2;background:#fff8f7;border-radius:8px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.danger-card + .danger-card{margin-top:14px}
+.danger-card h3{font-size:13px;color:var(--red);margin-bottom:4px}
+.danger-card p{font-size:11px;color:var(--muted);max-width:420px;line-height:1.6}
+.danger-btn{height:38px;padding:0 15px;border-radius:7px;border:1px solid var(--red);background:#fff;color:var(--red);font-weight:700;font-size:11px;flex:none;transition:.16s}
+.danger-btn:hover{background:var(--red);color:#fff}
+.danger-btn.solid{background:var(--red);color:#fff}
+.danger-btn.solid:hover{background:#a83d38}
+
+/* Modal + toast (reused patterns) */
+.overlay{position:fixed;inset:0;background:rgba(25,37,28,.48);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s linear .28s}
+.overlay.show{opacity:1;visibility:visible;transition:opacity .28s ease,visibility 0s linear 0s}
+.modal{width:min(430px,100%);background:var(--cream);border-radius:10px;box-shadow:0 25px 70px rgba(0,0,0,.2);position:relative;transform:translateY(20px) scale(.97);opacity:0;transition:transform .34s cubic-bezier(.22,1.1,.36,1),opacity .28s ease;padding:26px}
+.overlay.show .modal{transform:translateY(0) scale(1);opacity:1}
+.modal-close{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:#fff;font-size:18px;color:var(--muted)}
+.kicker{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--green-deep);font-weight:700;margin-bottom:8px}
+.confirm-title{font-family:"Playfair Display",serif;font-size:22px;margin-bottom:8px}
+.confirm-body{font-size:12px;color:var(--muted);margin-bottom:18px;line-height:1.6}
+.toast{position:fixed;right:22px;bottom:22px;z-index:150;background:var(--charcoal);color:#fff;padding:12px 17px;border-radius:7px;box-shadow:var(--shadow);font-size:11px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s}
+.toast.show{opacity:1;visibility:visible;transform:translateY(0);transition:opacity .3s ease,transform .3s ease,visibility 0s linear 0s}
+
+@media(max-width:850px){
+  .settings-grid{grid-template-columns:1fr}
+  .settings-nav{position:static;display:flex;overflow-x:auto;gap:6px;padding:6px;scrollbar-width:none}
+  .settings-nav::-webkit-scrollbar{display:none}
+  .settings-nav button{width:auto;white-space:nowrap;flex:none}
+  .settings-nav .nav-divider{display:none}
+  .form-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .brand-tag{display:none}
+  .back-link span.back-label{display:none}
+}
+@media(max-width:560px){
+  .danger-card{flex-direction:column;align-items:flex-start}
+  .setting-row{flex-wrap:wrap}
+  .profile-summary{flex-wrap:wrap}
+  .profile-summary-link{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="container header-main">
+    <a class="brand" href="farm.html" aria-label="FarmConnect Marketplace">
+      <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+        <ellipse cx="50" cy="76" rx="37" ry="17" fill="#4CAF50"/>
+        <path d="M20 82 Q50 96 80 82 L80 90 Q50 103 20 90Z" fill="#8D6E63"/>
+        <rect x="47" y="32" width="6" height="44" rx="3" fill="#2E7D32"/>
+        <path d="M50 45 Q28 30 22 10 Q42 18 50 45Z" fill="#43A047"/>
+        <path d="M50 52 Q72 38 76 16 Q56 26 50 52Z" fill="#66BB6A"/>
+        <circle cx="50" cy="22" r="10" fill="#2E7D32"/>
+        <path d="M36 22 Q50 16 64 22" stroke="#1B5E20" stroke-width="3" fill="none"/>
+        <circle cx="62" cy="54" r="3" fill="#F9A825"/>
+        <circle cx="70" cy="48" r="3" fill="#F9A825"/>
+        <circle cx="75" cy="58" r="3" fill="#F9A825"/>
+        <line x1="62" y1="54" x2="70" y2="48" stroke="#F9A825" stroke-width="1.5"/>
+        <line x1="70" y1="48" x2="75" y2="58" stroke="#F9A825" stroke-width="1.5"/>
+      </svg>
+      <span><span class="brand-name">FarmConnect</span><span class="brand-tag">Farm to Market Connect</span></span>
+    </a>
+
+    <a class="back-link" href="farm.html">← <span class="back-label">Back to Marketplace</span></a>
+
+    <div class="header-actions">
+      <button class="profile-trigger" id="profileTrigger" type="button" aria-label="Profile" aria-expanded="false">
+        <span class="profile-avatar" id="headerAvatar">AK</span>
+        <span>Profile</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="profile-panel" id="profilePanel">
+  <div class="profile-panel-head">
+    <span class="profile-panel-avatar">AK</span>
+    <div><h3>Atul Kumar</h3><p>atul@example.com</p></div>
+  </div>
+  <div class="profile-menu">
+    <button type="button" id="toMarketplace"><span class="menu-icon">🛒</span> Back to Marketplace</button>
+    <button type="button" id="toAccountPanel"><span class="menu-icon">⚙</span> Settings</button>
+    <div class="profile-divider"></div>
+    <button type="button" class="profile-logout" id="logoutBtn"><span class="menu-icon">⎋</span> Log out</button>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+    <div class="breadcrumb">Home &nbsp;›&nbsp; <a href="farm.html">Marketplace</a> &nbsp;›&nbsp; <strong>Settings</strong></div>
+
+    <div class="settings-head">
+      <h1>Settings</h1>
+      <p>Manage your account, notifications, privacy and marketplace preferences.</p>
+    </div>
+
+    <div class="settings-grid">
+      <nav class="settings-nav" id="settingsNav">
+        <button class="active" data-panel="account" type="button"><span class="nav-icon">👤</span> Account</button>
+        <button data-panel="notifications" type="button"><span class="nav-icon">🔔</span> Notifications</button>
+        <button data-panel="privacy" type="button"><span class="nav-icon">⌖</span> Privacy &amp; Location</button>
+        <button data-panel="marketplace" type="button"><span class="nav-icon">🛒</span> Marketplace</button>
+        <button data-panel="security" type="button"><span class="nav-icon">🔒</span> Security</button>
+        <div class="nav-divider"></div>
+        <button class="danger" data-panel="danger" type="button"><span class="nav-icon">⚠</span> Danger Zone</button>
+      </nav>
+
+      <div class="settings-panels">
+
+        <!-- Account -->
+        <section class="panel active" id="panel-account">
+          <div class="panel-head"><h2>Account</h2><p>Your basic account details and regional preferences.</p></div>
+          <div class="panel-body">
+            <div class="profile-summary">
+              <div class="profile-summary-avatar">AK</div>
+              <div>
+                <h3>Atul Kumar</h3>
+                <p>atul@example.com</p>
+
+              </div>
+              <a class="profile-summary-link" href="farm.html">Edit profile details →</a>
+            </div>
+            <p class="form-note" style="margin-bottom:22px">Your name, email, phone and marketplace location are managed from <strong>Edit Profile</strong> in the marketplace. The preferences below are separate account-level settings.</p>
+
+            <div class="setting-group">
+              <h3>Regional</h3>
+              <div class="form-grid">
+                <div class="field"><label>Language</label><select id="languageInput"><option>English</option><option>हिन्दी (Hindi)</option><option>भोजपुरी (Bhojpuri)</option></select></div>
+                <div class="field"><label>Preferred weight unit</label><select id="unitInput"><option value="kg">Kilograms (kg)</option><option value="quintal">Quintal</option><option value="tonne">Tonne</option></select></div>
+                <div class="field"><label>Currency</label><select id="currencyInput"><option>₹ Indian Rupee (INR)</option></select></div>
+                <div class="field"><label>Time zone</label><select id="tzInput"><option>India Standard Time (GMT+5:30)</option></select></div>
+              </div>
+            </div>
+          </div>
+          <div class="panel-foot"><button class="btn-primary" data-save="Account" type="button">Save changes</button></div>
+        </section>
+
+        <!-- Notifications -->
+        <section class="panel" id="panel-notifications">
+          <div class="panel-head"><h2>Notifications</h2><p>Choose what FarmConnect keeps you updated about.</p></div>
+          <div class="panel-body">
+            <div class="setting-group">
+              <h3>Email</h3>
+              <div class="setting-row"><div class="setting-row-text"><strong>Order &amp; request updates</strong><span>Status changes on orders and buy requests you're part of.</span></div><label class="switch"><input type="checkbox" checked data-key="notif_email_orders"><span class="track"></span></label></div>
+              <div class="setting-row"><div class="setting-row-text"><strong>New listings near you</strong><span>When farmers add fresh listings in your location.</span></div><label class="switch"><input type="checkbox" checked data-key="notif_email_new"><span class="track"></span></label></div>
+              <div class="setting-row"><div class="setting-row-text"><strong>Price drop alerts</strong><span>When a wishlisted product's price goes down.</span></div><label class="switch"><input type="checkbox" checked data-key="notif_email_price"><span class="track"></span></label></div>
+              <div class="setting-row"><div class="setting-row-text"><strong>Weekly market digest</strong><span>A weekly summary of trending produce and prices.</span></div><label class="switch"><input type="checkbox" data-key="notif_email_digest"><span class="track"></span></label></div>
+            </div>
+            <div class="setting-group">
+              <h3>SMS</h3>
+              <div class="setting-row"><div class="setting-row-text"><strong>Order confirmations</strong><span>A text message when an order or request is confirmed.</span></div><label class="switch"><input type="checkbox" checked data-key="notif_sms_orders"><span class="track"></span></label></div>
+              <div class="setting-row"><div class="setting-row-text"><strong>Account security alerts</strong><span>Always sent for sign-ins from a new device.</span></div><label class="switch"><input type="checkbox" checked disabled><span class="track"></span></label></div>
+            </div>
+            <div class="setting-group">
+              <h3>Push</h3>
+              <div class="setting-row"><div class="setting-row-text"><strong>New messages</strong><span>When a buyer or seller sends you a message.</span></div><label class="switch"><input type="checkbox" checked data-key="notif_push_messages"><span class="track"></span></label></div>
+            </div>
+          </div>
+          <div class="panel-foot"><button class="btn-primary" data-save="Notification" type="button">Save changes</button></div>
+        </section>
+
+        <!-- Privacy & Location -->
+        <section class="panel" id="panel-privacy">
+          <div class="panel-head"><h2>Privacy &amp; Location</h2><p>Control what buyers and sellers can see about you.</p></div>
+          <div class="panel-body">
+            <div class="setting-group">
+              <h3>Visibility</h3>
+              <div class="setting-row"><div class="setting-row-text"><strong>Show my phone number to buyers</strong><span>Verified buyers can call or message you directly.</span></div><label class="switch"><input type="checkbox" checked data-key="priv_phone"><span class="track"></span></label></div>
+              <div class="setting-row"><div class="setting-row-text"><strong>Show when I'm active</strong><span>Let others see your recent activity status.</span></div><label class="switch"><input type="checkbox" data-key="priv_active"><span class="track"></span></label></div>
+              <div class="setting-row"><div class="setting-row-text"><strong>Personalised recommendations</strong><span>Use your browsing activity to suggest relevant produce.</span></div><label class="switch"><input type="checkbox" checked data-key="priv_reco"><span class="track"></span></label></div>
+            </div>
+            <div class="setting-group">
+              <h3>Location precision on your listings</h3>
+              <div class="pill-choice" id="locationPrecision">
+                <label class="pill active" data-value="city">City only<input type="radio" name="locPrecision" checked></label>
+                <label class="pill" data-value="exact">Exact village / town<input type="radio" name="locPrecision"></label>
+              </div>
+              <p class="form-note" style="margin-top:10px">This controls how precise the location shown on your product listings is. It's separate from the location used to browse the marketplace.</p>
+            </div>
+          </div>
+          <div class="panel-foot"><button class="btn-primary" data-save="Privacy" type="button">Save changes</button></div>
+        </section>
+
+        <!-- Marketplace preferences -->
+        <section class="panel" id="panel-marketplace">
+          <div class="panel-head"><h2>Marketplace preferences</h2><p>Defaults applied when you browse FarmConnect.</p></div>
+          <div class="panel-body">
+            <div class="form-grid">
+              <div class="field"><label>Default sort order</label><select id="defaultSort"><option value="newest">Newest first</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option><option value="rating">Seller rating</option><option value="distance">Distance: Near to far</option></select></div>
+              <div class="field"><label>Default category</label><select id="defaultCategory"><option value="All">All Products</option><option value="Vegetables">Vegetables</option><option value="Grains & Cereals">Grains &amp; Cereals</option></select></div>
+              <div class="field"><label>Default date posted filter</label><select id="defaultDate"><option value="any">Any time</option><option value="today">Today</option><option value="week">This week</option><option value="month">This month</option><option value="lastmonth">Last month</option></select></div>
+              <div class="field"><label>Grid density</label><select id="gridDensity"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></div>
+            </div>
+            <div class="setting-group">
+              <div class="setting-row"><div class="setting-row-text"><strong>Show pre-order items by default</strong><span>Include items not yet ready for sale in your results.</span></div><label class="switch"><input type="checkbox" data-key="mkt_preorder"><span class="track"></span></label></div>
+            </div>
+          </div>
+          <div class="panel-foot"><button class="btn-primary" data-save="Marketplace" type="button">Save changes</button></div>
+        </section>
+
+        <!-- Security -->
+        <section class="panel" id="panel-security">
+          <div class="panel-head"><h2>Security</h2><p>Keep your account protected.</p></div>
+          <div class="panel-body">
+            <div class="setting-group">
+              <h3>Password</h3>
+              <div class="form-grid">
+                <div class="field full"><label>Current password</label><input type="password" id="currentPasswordInput" placeholder="••••••••"></div>
+                <div class="field"><label>New password</label><input type="password" id="newPasswordInput" placeholder="At least 8 characters"></div>
+                <div class="field"><label>Confirm new password</label><input type="password" id="confirmPasswordInput" placeholder="Re-enter new password"></div>
+              </div>
+              <button class="btn-ghost" style="margin-top:14px" type="button" id="updatePasswordBtn">Update password</button>
+            </div>
+            <div class="setting-group">
+              <h3>Login protection</h3>
+              <div class="setting-row"><div class="setting-row-text"><strong>Two-factor authentication</strong><span>Require a one-time code when signing in from a new device.</span></div><label class="switch"><input type="checkbox" data-key="sec_2fa"><span class="track"></span></label></div>
+              <div class="setting-row"><div class="setting-row-text"><strong>Email me on new sign-in</strong><span>Get notified whenever your account is accessed from a new device.</span></div><label class="switch"><input type="checkbox" checked data-key="sec_alerts"><span class="track"></span></label></div>
+            </div>
+            <div class="setting-group">
+              <h3>Active sessions</h3>
+              <div class="session-row" id="currentSessionRow">
+                <div>
+                  <div class="session-device" id="currentSessionDevice">This device<span class="session-current">This device</span></div>
+                  <div class="session-meta" id="currentSessionMeta">Active now</div>
+                </div>
+                <button class="session-logout" type="button" id="logoutCurrentSessionBtn">Log out</button>
+              </div>
+              <div class="session-row">
+                <div>
+                  <div class="session-device">All other devices</div>
+                  <div class="session-meta">Sign out everywhere else you're logged in, keeping this device active.</div>
+                </div>
+                <button class="session-logout" type="button" id="logoutOtherSessionsBtn">Log out others</button>
+              </div>
+              <p class="form-note" style="margin-top:10px">Supabase doesn't expose a named list of your other devices to client-side code, but these two actions are fully real: "Log out others" revokes every session except this one, and changing your password above also signs out all other sessions automatically as a security measure.</p>
+            </div>
+          </div>
+          <div class="panel-foot"><button class="btn-primary" data-save="Security" type="button">Save changes</button></div>
+        </section>
+
+        <!-- Danger Zone -->
+        <section class="panel" id="panel-danger">
+          <div class="panel-head"><h2>Danger Zone</h2><p>These actions affect your account directly. Proceed carefully.</p></div>
+          <div class="panel-body">
+            <div class="danger-card">
+              <div><h3>Deactivate account</h3><p>Temporarily hide your profile and listings. You can reactivate anytime by signing back in.</p></div>
+              <button class="danger-btn" type="button" data-confirm="deactivate">Deactivate</button>
+            </div>
+            <div class="danger-card">
+              <div><h3>Delete account permanently</h3><p>Removes your profile, listings and order history. This can't be undone.</p></div>
+              <button class="danger-btn solid" type="button" data-confirm="delete">Delete account</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Confirm modal -->
+<div class="overlay" id="confirmOverlay" role="presentation">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <button class="modal-close" type="button" id="confirmClose" aria-label="Close">×</button>
+    <div class="kicker" id="confirmKicker">Confirm action</div>
+    <h2 class="confirm-title" id="confirmTitle">Are you sure?</h2>
+    <p class="confirm-body" id="confirmBody">This action cannot be undone.</p>
+    <div class="field" id="confirmTypeWrap" style="display:none;margin-bottom:16px"><label>Type DELETE to confirm</label><input id="confirmTypeInput" placeholder="DELETE"></div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-ghost" style="flex:1" type="button" id="confirmCancel">Cancel</button>
+      <button class="danger-btn solid" style="flex:1;height:40px" type="button" id="confirmProceed">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://xxaehxzsgxrihsbxkspg.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_Ra5Nss03lCI4Sj5ynl5yWg_SlA0zFqj';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+let currentUser = null;
+let currentProfile = null;
+
+const $ = id => document.getElementById(id);
+
+/* ── Tab navigation ── */
+document.querySelectorAll("#settingsNav button[data-panel]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#settingsNav button[data-panel]").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    $("panel-" + btn.dataset.panel).classList.add("active");
+    window.scrollTo({top: 0, behavior: "smooth"});
+  });
+});
+
+/* ── Toast ── */
+let toastTimer = null;
+function showToast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+/* ── Profile display (real, from Supabase) ── */
+function initials(name){return (name||'').trim().split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join("")||"U"}
+function renderProfileDisplay(){
+  const letters = initials(currentProfile.full_name);
+  const name = currentProfile.full_name || 'Unnamed';
+  const email = currentProfile.email || currentUser.email;
+
+  $("headerAvatar").textContent = letters;
+  document.querySelector(".profile-panel-avatar").textContent = letters;
+  document.querySelector(".profile-panel-head h3").textContent = name;
+  document.querySelector(".profile-panel-head p").textContent = email;
+  document.querySelector(".profile-summary-avatar").textContent = letters;
+  document.querySelector(".profile-summary h3").textContent = name;
+  document.querySelector(".profile-summary p").textContent = email;
+}
+
+/* ── Settings persistence (real — stored in profiles.preferences) ── */
+function applySettingsToForm(settings){
+  document.querySelectorAll("[data-key]").forEach(input => {
+    const key = input.dataset.key;
+    if(key in settings) input.checked = settings[key];
+  });
+  ["languageInput","unitInput","defaultSort","defaultCategory","defaultDate","gridDensity"].forEach(id => {
+    if(settings[id]) $(id).value = settings[id];
+  });
+  if(settings.locPrecision){
+    document.querySelectorAll("#locationPrecision .pill").forEach(p => {
+      const active = p.dataset.value === settings.locPrecision;
+      p.classList.toggle("active", active);
+      p.querySelector("input").checked = active;
+    });
+  }
+}
+
+async function collectAndPersist(){
+  const data = { ...(currentProfile.preferences || {}) };
+  document.querySelectorAll("[data-key]").forEach(input => { data[input.dataset.key] = input.checked; });
+  ["languageInput","unitInput","defaultSort","defaultCategory","defaultDate","gridDensity"].forEach(id => { data[id] = $(id).value; });
+  const activePill = document.querySelector("#locationPrecision .pill.active");
+  if(activePill) data.locPrecision = activePill.dataset.value;
+
+  const { error } = await supabaseClient.from('profiles').update({ preferences: data }).eq('id', currentUser.id);
+  if (error) { showToast('Could not save: ' + error.message); return false; }
+  currentProfile.preferences = data;
+  return true;
+}
+
+/* ── Load the logged-in user; redirect guests to login ── */
+async function loadCurrentUser(){
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  if (!user) { window.location.href = 'login.html'; return; }
+  currentUser = user;
+
+  const { data: profile, error } = await supabaseClient.from('profiles').select('*').eq('id', user.id).single();
+  if (error) { showToast('Could not load your profile.'); return; }
+
+  currentProfile = profile;
+  renderProfileDisplay();
+  applySettingsToForm(profile.preferences || {});
+}
+loadCurrentUser();
+
+$("logoutCurrentSessionBtn").addEventListener("click", async () => {
+  await supabaseClient.auth.signOut({ scope: 'local' });
+  window.location.href = 'login.html';
+});
+$("logoutOtherSessionsBtn").addEventListener("click", async () => {
+  const { error } = await supabaseClient.auth.signOut({ scope: 'others' });
+  if (error) { showToast('Could not sign out other devices: ' + error.message); return; }
+  showToast('Signed out of all other devices.');
+});
+
+/* ── Pill choice ── */
+document.querySelectorAll(".pill-choice .pill").forEach(pill => {
+  pill.addEventListener("click", () => {
+    pill.parentElement.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+    pill.classList.add("active");
+    pill.querySelector("input").checked = true;
+  });
+});
+
+/* ── Save buttons ── */
+document.querySelectorAll("[data-save]").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    const ok = await collectAndPersist();
+    if (ok) showToast(`${btn.dataset.save} settings saved.`);
+  });
+});
+
+$("updatePasswordBtn").addEventListener("click", async () => {
+  const current = $("currentPasswordInput").value;
+  const next = $("newPasswordInput").value;
+  const confirmPwd = $("confirmPasswordInput").value;
+
+  if (!current || !next || !confirmPwd) { showToast("Fill in all three password fields."); return; }
+  if (next.length < 8) { showToast("New password must be at least 8 characters."); return; }
+  if (next !== confirmPwd) { showToast("New passwords do not match."); return; }
+
+  const btn = $("updatePasswordBtn");
+  btn.disabled = true;
+  btn.textContent = "Updating…";
+
+  // Verify the current password by re-authenticating before allowing the change.
+  const { error: verifyError } = await supabaseClient.auth.signInWithPassword({
+    email: currentUser.email,
+    password: current
+  });
+
+  if (verifyError) {
+    btn.disabled = false;
+    btn.textContent = "Update password";
+    showToast("Current password is incorrect.");
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.updateUser({ password: next });
+
+  btn.disabled = false;
+  btn.textContent = "Update password";
+
+  if (error) { showToast(error.message); return; }
+
+  $("currentPasswordInput").value = "";
+  $("newPasswordInput").value = "";
+  $("confirmPasswordInput").value = "";
+  showToast("Password updated successfully.");
+});
+
+/* ── Profile trigger ── */
+function openProfilePanel(){ $("profilePanel").classList.add("show"); $("profileTrigger").setAttribute("aria-expanded","true"); }
+function closeProfilePanel(){ $("profilePanel").classList.remove("show"); $("profileTrigger").setAttribute("aria-expanded","false"); }
+$("profileTrigger").addEventListener("click", e => { e.stopPropagation(); $("profilePanel").classList.contains("show") ? closeProfilePanel() : openProfilePanel(); });
+$("profilePanel").addEventListener("click", e => e.stopPropagation());
+document.addEventListener("click", closeProfilePanel);
+$("toMarketplace").addEventListener("click", () => window.location.href = "farm.html");
+$("toAccountPanel").addEventListener("click", () => { closeProfilePanel(); document.querySelector('[data-panel="account"]').click(); });
+$("logoutBtn").addEventListener("click", async () => {
+  closeProfilePanel();
+  await supabaseClient.auth.signOut();
+  window.location.href = 'login.html';
+});
+
+/* ── Danger zone confirm modal ── */
+let pendingAction = null;
+document.querySelectorAll("[data-confirm]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    pendingAction = btn.dataset.confirm;
+    const isDelete = pendingAction === "delete";
+    $("confirmKicker").textContent = isDelete ? "Delete account" : "Deactivate account";
+    $("confirmTitle").textContent = isDelete ? "Delete your account permanently?" : "Deactivate your account?";
+    $("confirmBody").textContent = isDelete
+      ? "This removes your profile, listings and order history. This can't be undone."
+      : "Your profile and listings will be hidden until you sign back in.";
+    $("confirmTypeWrap").style.display = isDelete ? "block" : "none";
+    $("confirmTypeInput").value = "";
+    $("confirmProceed").disabled = isDelete;
+    $("confirmProceed").style.opacity = isDelete ? "0.5" : "1";
+    $("confirmOverlay").classList.add("show");
+    document.body.style.overflow = "hidden";
+  });
+});
+$("confirmTypeInput").addEventListener("input", e => {
+  const ok = e.target.value.trim().toUpperCase() === "DELETE";
+  $("confirmProceed").disabled = !ok;
+  $("confirmProceed").style.opacity = ok ? "1" : "0.5";
+});
+function closeConfirm(){
+  $("confirmOverlay").classList.remove("show");
+  document.body.style.overflow = "";
+  pendingAction = null;
+}
+$("confirmClose").addEventListener("click", closeConfirm);
+$("confirmCancel").addEventListener("click", closeConfirm);
+$("confirmOverlay").addEventListener("click", e => { if(e.target.id === "confirmOverlay") closeConfirm(); });
+$("confirmProceed").addEventListener("click", async () => {
+  const action = pendingAction;
+  closeConfirm();
+
+  if (action === 'deactivate') {
+    const { error } = await supabaseClient.from('profiles').update({ is_active: false }).eq('id', currentUser.id);
+    if (error) { showToast('Could not deactivate: ' + error.message); return; }
+    showToast('Account deactivated. Signing you out…');
+    await supabaseClient.auth.signOut();
+    setTimeout(() => { window.location.href = 'login.html'; }, 1200);
+    return;
+  }
+
+  if (action === 'delete') {
+    const { error } = await supabaseClient.functions.invoke('delete-account');
+    if (error) {
+      showToast('Could not delete account: ' + error.message);
+      return;
+    }
+    showToast('Account deleted.');
+    await supabaseClient.auth.signOut();
+    setTimeout(() => { window.location.href = 'login.html'; }, 1200);
+  }
+});
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeConfirm(); });
+</script>
+</body>
+</html>

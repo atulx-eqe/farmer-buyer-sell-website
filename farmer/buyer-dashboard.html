@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FarmConnect — Buyer Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green-deep: #2E7D32;
+  --green-dark: #245F27;
+  --green-fresh: #66BB6A;
+  --cream: #FFFDF5;
+  --yellow: #F9A825;
+  --charcoal: #26332A;
+  --muted: #6B7C6E;
+  --pale-green: #E8F5E9;
+  --border: #C8E6C9;
+  --line: #e6eee7;
+  --red: #c94b45;
+  --shadow: 0 8px 24px rgba(38,51,42,.09);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: Inter, sans-serif; background: #fafbf8; color: var(--charcoal); font-size: 14px; }
+button, input, select { font: inherit; }
+button { cursor: pointer; border: none; }
+a { text-decoration: none; color: inherit; }
+.container { width: min(1240px, calc(100% - 40px)); margin: auto; }
+
+/* Header */
+.top-header { background: var(--cream); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+.header-main { min-height: 72px; display: flex; align-items: center; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 200px; }
+.logo { width: 40px; height: 40px; flex: none; }
+.brand-name { font-family: "Playfair Display", serif; color: var(--green-deep); font-size: 20px; font-weight: 700; line-height: 1; }
+.brand-tag { display: block; margin-top: 3px; font-size: 8.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.search { flex: 1; height: 42px; display: flex; border: 1px solid var(--border); background: #fff; border-radius: 8px; overflow: hidden; }
+.search input { flex: 1; border: 0; outline: 0; padding: 0 14px; min-width: 0; }
+.search button { width: 48px; background: var(--green-deep); color: #fff; font-size: 16px; }
+.search button:hover { background: var(--green-dark); }
+.header-actions { display: flex; align-items: center; gap: 6px; }
+.icon-btn { min-width: 54px; height: 42px; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 16px; color: var(--charcoal); position: relative; border-radius: 8px; }
+.icon-btn span { font-size: 9px; color: var(--muted); font-weight: 500; }
+.icon-btn:hover, .icon-btn:hover span { color: var(--green-deep); }
+.wallet-badge { position: absolute; top: 2px; right: 6px; background: var(--yellow); color: var(--charcoal); font-size: 8px; font-weight: 700; padding: 1px 5px; border-radius: 10px; }
+.browse-btn { height: 42px; padding: 0 16px; border-radius: 8px; border: 2px solid var(--green-deep); background: #fff; color: var(--green-deep); font-weight: 700; font-size: 12px; box-shadow: 3px 3px 0 var(--yellow); }
+.browse-btn:hover { background: var(--pale-green); transform: translateY(-1px); }
+.profile-trigger { min-width: 54px; height: 42px; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 9px; font-weight: 500; position: relative; color: var(--charcoal); }
+.profile-avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--green-deep); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--border); }
+.profile-panel { position: absolute; right: 20px; top: 66px; width: 260px; z-index: 120; background: var(--cream); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 18px 50px rgba(38,51,42,.18); overflow: hidden; opacity: 0; visibility: hidden; transform: translateY(12px) scale(.97); transition: .28s cubic-bezier(.22,1.1,.36,1); }
+.profile-panel.show { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+.profile-panel-head { padding: 14px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; background: #fff; }
+.profile-panel-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--green-deep); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex: none; }
+.profile-panel-head h3 { font-size: 13px; margin-bottom: 2px; }
+.profile-panel-head p { font-size: 10px; color: var(--muted); }
+.profile-menu { padding: 6px; }
+.profile-menu button { width: 100%; border: 0; background: transparent; border-radius: 7px; padding: 10px 11px; display: flex; align-items: center; gap: 10px; text-align: left; color: var(--charcoal); font-size: 12px; }
+.profile-menu button:hover { background: var(--pale-green); color: var(--green-deep); }
+.profile-divider { height: 1px; background: var(--line); margin: 4px 0; }
+.profile-logout { color: var(--red) !important; }
+
+/* Tabs */
+.tab-wrap { border-bottom: 1px solid var(--border); background: #fff; }
+.tabs { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { border: 1px solid #dfe8e0; background: #fff; border-radius: 20px; padding: 8px 14px; color: #4f5f53; font-size: 12px; white-space: nowrap; transition: .18s; }
+.tab:hover { border-color: var(--green-fresh); color: var(--green-deep); }
+.tab.active { background: var(--green-deep); border-color: var(--green-deep); color: #fff; font-weight: 600; }
+
+main { padding: 28px 0 70px; }
+.page-head { margin-bottom: 22px; }
+.page-head h1 { font-family: "Playfair Display", serif; font-size: 30px; }
+.page-head p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+/* Stats */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+.stat-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 18px; transition: .2s; }
+.stat-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); border-color: var(--green-fresh); }
+.stat-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--pale-green); display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 12px; }
+.stat-value { font-family: "Playfair Display", serif; font-size: 26px; color: var(--charcoal); }
+.stat-label { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.stat-trend { font-size: 10px; font-weight: 600; margin-top: 8px; color: var(--green-deep); }
+
+/* CTA */
+.strip { margin-bottom: 28px; background: var(--green-deep); border-radius: 12px; padding: 24px 28px; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.strip h2 { font-family: "Playfair Display", serif; font-size: 22px; margin-bottom: 4px; }
+.strip p { font-size: 12px; color: rgba(255,255,255,.75); max-width: 480px; }
+.strip .browse-btn { background: #fff; min-width: 160px; text-align: center; }
+
+/* Layout */
+.content-grid { display: grid; grid-template-columns: 1fr 300px; gap: 22px; }
+.panel { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+.panel-head { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+.panel-head h2 { font-family: "Playfair Display", serif; font-size: 18px; }
+.panel-head .view-all { font-size: 11px; color: var(--green-deep); font-weight: 600; background: none; }
+.panel-body { padding: 14px 18px; }
+
+.order-tabs { display: flex; gap: 6px; padding: 0 18px 12px; flex-wrap: wrap; }
+.order-tab { border: 1px solid #dfe8e0; background: #fff; border-radius: 16px; padding: 6px 12px; color: #4f5f53; font-size: 11px; font-weight: 600; }
+.order-tab:hover { border-color: var(--green-fresh); color: var(--green-deep); }
+.order-tab.active { background: var(--green-deep); border-color: var(--green-deep); color: #fff; }
+
+.order { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.order:last-child { border-bottom: 0; }
+.order.hide { display: none; }
+.order-thumb { width: 48px; height: 48px; border-radius: 10px; background: var(--pale-green); display: flex; align-items: center; justify-content: center; font-size: 22px; flex: none; }
+.order-info { flex: 1; min-width: 0; }
+.order-info h3 { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.order-meta { font-size: 11px; color: var(--muted); }
+.order-price { font-size: 13px; font-weight: 700; color: var(--green-deep); margin-top: 3px; }
+.order-side { text-align: right; flex: none; }
+.status-badge { display: inline-block; padding: 3px 9px; border-radius: 20px; font-size: 10px; font-weight: 700; margin-bottom: 6px; }
+.status-pending { background: #fff3e0; color: #e65100; }
+.status-confirmed { background: #e3f2fd; color: #1565c0; }
+.status-shipped { background: #f3e5f5; color: #7b1fa2; }
+.status-delivered { background: var(--pale-green); color: var(--green-deep); }
+.status-cancelled { background: #ffebee; color: #c62828; }
+.order-action { background: none; color: var(--green-deep); font-size: 11px; font-weight: 600; padding: 4px 0; }
+
+.empty-state { text-align: center; padding: 36px 16px; color: var(--muted); font-size: 13px; }
+.empty-state .emoji { font-size: 32px; margin-bottom: 10px; }
+
+/* Products */
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; margin: 28px 0 14px; }
+.section-head .kicker { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+.section-head h2 { font-family: "Playfair Display", serif; font-size: 20px; }
+.section-head p { font-size: 12px; color: var(--muted); }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.product { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: .2s; }
+.product:hover { box-shadow: var(--shadow); transform: translateY(-3px); border-color: var(--green-fresh); }
+.product-image { height: 120px; background: var(--pale-green); display: flex; align-items: center; justify-content: center; font-size: 42px; position: relative; }
+.cat-badge { position: absolute; top: 8px; left: 8px; font-size: 9px; font-weight: 700; padding: 3px 8px; border-radius: 12px; background: #fff; color: var(--green-deep); border: 1px solid var(--border); }
+.product-body { padding: 12px; }
+.product-body h3 { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.price { font-size: 15px; font-weight: 700; color: var(--green-deep); }
+.price small { font-size: 11px; font-weight: 500; color: var(--muted); }
+.seller-row { margin-top: 8px; font-size: 11px; color: var(--muted); }
+.seller-name { font-weight: 600; color: var(--charcoal); }
+.product-foot { margin-top: 10px; }
+.add-cart { width: 100%; height: 34px; background: var(--green-deep); color: #fff; border-radius: 7px; font-size: 12px; font-weight: 600; }
+.add-cart:hover { background: var(--green-dark); }
+.add-cart:disabled { opacity: .6; cursor: not-allowed; }
+
+/* Sidebar */
+.mini-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.mini-row:last-child { border-bottom: 0; }
+.mini-thumb { width: 36px; height: 36px; border-radius: 8px; background: var(--pale-green); display: flex; align-items: center; justify-content: center; font-size: 16px; flex: none; }
+.mini-row h4 { font-size: 12px; font-weight: 600; }
+.mini-sub { font-size: 10px; color: var(--muted); }
+.quick-actions { display: flex; flex-direction: column; gap: 8px; }
+.quick-action { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font-size: 12px; font-weight: 600; color: var(--charcoal); text-align: left; width: 100%; }
+.quick-action:hover { background: var(--pale-green); border-color: var(--green-fresh); color: var(--green-deep); }
+.qa-icon { font-size: 16px; }
+
+/* Wallet modal */
+.overlay { position: fixed; inset: 0; background: rgba(25,37,28,.48); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; visibility: hidden; transition: .2s; }
+.overlay.show { opacity: 1; visibility: visible; }
+.modal-box { width: min(400px, 100%); background: var(--cream); border-radius: 12px; box-shadow: 0 25px 70px rgba(0,0,0,.2); padding: 24px; }
+.modal-box h2 { font-family: "Playfair Display", serif; font-size: 20px; margin-bottom: 6px; }
+.modal-box .sub { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
+.wallet-balance-big { font-family: "Playfair Display", serif; font-size: 36px; color: var(--green-deep); text-align: center; margin: 12px 0 20px; }
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 5px; }
+.field input { width: 100%; height: 40px; border: 1px solid var(--border); border-radius: 8px; padding: 0 12px; font-size: 13px; outline: 0; background: #fff; }
+.field input:focus { border-color: var(--green-deep); box-shadow: 0 0 0 3px rgba(46,125,50,.1); }
+.modal-actions { display: flex; gap: 10px; margin-top: 16px; }
+.btn-primary { flex: 1; height: 42px; border-radius: 8px; background: var(--green-deep); color: #fff; font-weight: 700; font-size: 13px; }
+.btn-primary:hover { background: var(--green-dark); }
+.btn-ghost { flex: 1; height: 42px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--charcoal); font-weight: 600; font-size: 13px; }
+
+.toast { position: fixed; right: 22px; bottom: 22px; z-index: 250; background: var(--charcoal); color: #fff; padding: 12px 18px; border-radius: 8px; font-size: 13px; opacity: 0; visibility: hidden; transform: translateY(12px); transition: .3s; max-width: 320px; }
+.toast.show { opacity: 1; visibility: visible; transform: translateY(0); }
+
+.loading-bar { height: 3px; background: var(--pale-green); position: relative; overflow: hidden; border-radius: 2px; margin-bottom: 16px; display: none; }
+.loading-bar.show { display: block; }
+.loading-bar::after { content: ''; position: absolute; left: -40%; width: 40%; height: 100%; background: var(--green-deep); animation: load 1s ease infinite; }
+@keyframes load { to { left: 100%; } }
+
+@media (max-width: 900px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .content-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .header-main { flex-wrap: wrap; gap: 10px; padding: 10px 0; }
+  .search { order: 3; width: 100%; }
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="container header-main">
+    <a class="brand" href="#">
+      <svg class="logo" viewBox="0 0 100 100">
+        <ellipse cx="50" cy="76" rx="37" ry="17" fill="#4CAF50"/>
+        <path d="M20 82 Q50 96 80 82 L80 90 Q50 103 20 90Z" fill="#8D6E63"/>
+        <rect x="47" y="32" width="6" height="44" rx="3" fill="#2E7D32"/>
+        <path d="M50 45 Q28 30 22 10 Q42 18 50 45Z" fill="#43A047"/>
+        <path d="M50 52 Q72 38 76 16 Q56 26 50 52Z" fill="#66BB6A"/>
+        <circle cx="50" cy="22" r="10" fill="#2E7D32"/>
+      </svg>
+      <span><span class="brand-name">FarmConnect</span><span class="brand-tag">Buyer Dashboard</span></span>
+    </a>
+
+    <div class="search">
+      <input id="searchInput" type="search" placeholder="Search orders, products...">
+      <button id="searchBtn" type="button" aria-label="Search">⌕</button>
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="walletBtn" type="button" title="Wallet">
+        💰
+        <span>Wallet</span>
+        <span class="wallet-badge" id="walletBadge">₹0</span>
+      </button>
+      <button class="browse-btn" id="browseBtn" type="button">Browse Market</button>
+      <button class="profile-trigger" id="profileTrigger" type="button">
+        <div class="profile-avatar" id="headerAvatar">—</div>
+        <span>Account</span>
+      </button>
+      <div class="profile-panel" id="profilePanel">
+        <div class="profile-panel-head">
+          <div class="profile-panel-avatar" id="panelAvatar">—</div>
+          <div>
+            <h3 id="panelName">Loading…</h3>
+            <p id="panelEmail"></p>
+          </div>
+        </div>
+        <div class="profile-menu">
+          <button type="button" id="menuOrders">📦 My Orders</button>
+          <button type="button" id="menuWallet">💰 Wallet</button>
+          <button type="button" id="menuProfile">👤 Profile</button>
+          <div class="profile-divider"></div>
+          <button type="button" class="profile-logout" id="logoutBtn">Log out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="tab-wrap">
+  <div class="container tabs" id="mainTabs">
+    <button class="tab active" data-scroll="overview" type="button">Overview</button>
+    <button class="tab" data-scroll="orders" type="button">My Orders</button>
+    <button class="tab" data-scroll="recommended" type="button">Recommended</button>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+    <div class="loading-bar" id="loadingBar"></div>
+
+    <div class="page-head" id="overview">
+      <h1>Welcome back, <span id="welcomeName">Buyer</span></h1>
+      <p>Here's what's happening with your orders and marketplace activity.</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📦</div>
+        <div class="stat-value" id="statOrders">0</div>
+        <div class="stat-label">Total Orders</div>
+        <div class="stat-trend" id="statOrdersTrend">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🚚</div>
+        <div class="stat-value" id="statActive">0</div>
+        <div class="stat-label">Active Orders</div>
+        <div class="stat-trend flat">In progress</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-value" id="statDelivered">0</div>
+        <div class="stat-label">Delivered</div>
+        <div class="stat-trend" id="statDeliveredTrend">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-value" id="statWallet">₹0</div>
+        <div class="stat-label">Wallet Balance</div>
+        <div class="stat-trend">Available to spend</div>
+      </div>
+    </div>
+
+    <div class="strip">
+      <div>
+        <h2>Fresh harvests waiting for you</h2>
+        <p>Browse verified farmers near you and order produce straight from the farm.</p>
+      </div>
+      <button class="browse-btn" id="stripBrowseBtn" type="button">Browse Marketplace</button>
+    </div>
+
+    <div class="content-grid">
+      <div>
+        <!-- Orders -->
+        <div class="panel" id="orders">
+          <div class="panel-head">
+            <h2>My Orders</h2>
+            <button class="view-all" type="button" id="refreshOrders">Refresh</button>
+          </div>
+          <div class="order-tabs" id="orderTabs">
+            <button class="order-tab active" data-filter="all" type="button">All</button>
+            <button class="order-tab" data-filter="pending" type="button">Pending</button>
+            <button class="order-tab" data-filter="confirmed" type="button">Confirmed</button>
+            <button class="order-tab" data-filter="shipped" type="button">Shipped</button>
+            <button class="order-tab" data-filter="delivered" type="button">Delivered</button>
+            <button class="order-tab" data-filter="cancelled" type="button">Cancelled</button>
+          </div>
+          <div class="panel-body" id="ordersList">
+            <div class="empty-state"><div class="emoji">📭</div>Loading orders…</div>
+          </div>
+        </div>
+
+        <!-- Recommended -->
+        <div class="section-head" id="recommended">
+          <div>
+            <div class="kicker">Picked for you</div>
+            <h2>Recommended produce</h2>
+            <p>Fresh listings from verified sellers</p>
+          </div>
+        </div>
+        <div class="product-grid" id="productGrid">
+          <div class="empty-state" style="grid-column:1/-1"><div class="emoji">🌾</div>Loading products…</div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div>
+        <div class="panel">
+          <div class="panel-head"><h2>Wallet</h2></div>
+          <div class="panel-body" style="text-align:center">
+            <div style="font-size:11px;color:var(--muted);margin-bottom:4px">Available balance</div>
+            <div style="font-family:'Playfair Display',serif;font-size:28px;color:var(--green-deep);margin-bottom:14px" id="sideWallet">₹0.00</div>
+            <button class="btn-primary" type="button" id="openWalletBtn" style="width:100%">Manage Wallet</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Quick Actions</h2></div>
+          <div class="panel-body">
+            <div class="quick-actions">
+              <button class="quick-action" type="button" id="qaBrowse"><span class="qa-icon">🌾</span> Browse Marketplace</button>
+              <button class="quick-action" type="button" id="qaOrders"><span class="qa-icon">📦</span> View All Orders</button>
+              <button class="quick-action" type="button" id="qaWallet"><span class="qa-icon">💰</span> Top up Wallet</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Wallet Modal -->
+<div class="overlay" id="walletOverlay">
+  <div class="modal-box">
+    <h2>Your Wallet</h2>
+    <p class="sub">Add funds or check your balance</p>
+    <div class="wallet-balance-big" id="modalWalletBalance">₹0.00</div>
+    <div class="field">
+      <label>Amount to add (₹)</label>
+      <input type="number" id="topupAmount" min="1" step="1" placeholder="e.g. 500">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" type="button" id="walletCloseBtn">Close</button>
+      <button class="btn-primary" type="button" id="topupBtn">Add Funds</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SUPABASE_URL = 'https://xxaehxzsgxrihsbxkspg.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_Ra5Nss03lCI4Sj5ynl5yWg_SlA0zFqj';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const $ = id => document.getElementById(id);
+let currentUser = null;
+let buyerProfile = null;
+let allOrders = [];
+let orderFilter = 'all';
+
+/* ── Utils ── */
+let toastTimer;
+function showToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+function initials(name) {
+  return (name || '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0].toUpperCase()).join('') || 'B';
+}
+function fmtMoney(n) {
+  return '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+}
+function fmtDate(iso) {
+  return new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+}
+const CATEGORY_EMOJI = { fruits: '🍎', vegetables: '🥦', grains: '🌾' };
+const STATUS_LABEL = {
+  pending: 'Pending', confirmed: 'Confirmed', shipped: 'Shipped',
+  delivered: 'Delivered', cancelled: 'Cancelled'
+};
+
+/* ── Auth ── */
+async function init() {
+  $('loadingBar').classList.add('show');
+  try {
+    const { data: { user }, error } = await supabaseClient.auth.getUser();
+    if (error || !user) {
+      window.location.href = '/login.html';
+      return;
+    }
+    currentUser = user;
+
+    // Prefer buyers table; fall back to profiles
+    let { data: buyer } = await supabaseClient
+      .from('buyers')
+      .select('*')
+      .eq('id', user.id)
+      .maybeSingle();
+
+    if (!buyer) {
+      const { data: profile } = await supabaseClient
+        .from('profiles')
+        .select('full_name, email, avatar_url, is_active')
+        .eq('id', user.id)
+        .single();
+      buyer = {
+        id: user.id,
+        full_name: profile?.full_name || 'Buyer',
+        email: profile?.email || user.email,
+        avatar_url: profile?.avatar_url,
+        wallet_balance: 0,
+        is_active: profile?.is_active ?? true
+      };
+    }
+
+    buyerProfile = buyer;
+    renderUserUI();
+    await Promise.all([loadOrders(), loadProducts()]);
+  } catch (err) {
+    console.error(err);
+    showToast('Could not load dashboard.');
+  } finally {
+    $('loadingBar').classList.remove('show');
+  }
+}
+
+function renderUserUI() {
+  const name = buyerProfile.full_name || 'Buyer';
+  const email = buyerProfile.email || '';
+  const bal = Number(buyerProfile.wallet_balance || 0);
+
+  $('welcomeName').textContent = name.split(' ')[0];
+  $('panelName').textContent = name;
+  $('panelEmail').textContent = email;
+  $('headerAvatar').textContent = initials(name);
+  $('panelAvatar').textContent = initials(name);
+  $('statWallet').textContent = fmtMoney(bal);
+  $('sideWallet').textContent = fmtMoney(bal);
+  $('modalWalletBalance').textContent = fmtMoney(bal);
+  $('walletBadge').textContent = fmtMoney(bal);
+}
+
+/* ── Orders ── */
+async function loadOrders() {
+  const { data, error } = await supabaseClient
+    .from('buyer_orders')
+    .select('*')
+    .eq('buyer_id', currentUser.id)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error(error);
+    $('ordersList').innerHTML = `<div class="empty-state"><div class="emoji">⚠️</div>${error.message}</div>`;
+    return;
+  }
+
+  allOrders = data || [];
+  updateStats();
+  renderOrders();
+}
+
+function updateStats() {
+  const total = allOrders.length;
+  const active = allOrders.filter(o => ['pending','confirmed','shipped'].includes(o.status)).length;
+  const delivered = allOrders.filter(o => o.status === 'delivered').length;
+
+  $('statOrders').textContent = total;
+  $('statActive').textContent = active;
+  $('statDelivered').textContent = delivered;
+  $('statOrdersTrend').textContent = total ? `${total} total` : 'No orders yet';
+  $('statDeliveredTrend').textContent = delivered ? `${delivered} completed` : '—';
+}
+
+function renderOrders() {
+  const list = orderFilter === 'all'
+    ? allOrders
+    : allOrders.filter(o => o.status === orderFilter);
+
+  if (!list.length) {
+    $('ordersList').innerHTML = `
+      <div class="empty-state">
+        <div class="emoji">📭</div>
+        ${orderFilter === 'all' ? 'No orders yet. Browse the marketplace to place your first order!' : 'No orders with this status.'}
+      </div>`;
+    return;
+  }
+
+  $('ordersList').innerHTML = list.map(o => {
+    const emoji = CATEGORY_EMOJI[o.product_category] || '📦';
+    return `
+    <div class="order" data-status="${o.status}">
+      <div class="order-thumb">${emoji}</div>
+      <div class="order-info">
+        <h3>${escapeHtml(o.product_name)} — ${o.quantity} ${o.unit}</h3>
+        <div class="order-meta">Sold by ${escapeHtml(o.seller_name)}${o.location ? ' · ' + escapeHtml(o.location) : ''} · ${fmtDate(o.created_at)}</div>
+        <div class="order-price">${fmtMoney(o.total_amount)}</div>
+      </div>
+      <div class="order-side">
+        <span class="status-badge status-${o.status}">${STATUS_LABEL[o.status] || o.status}</span>
+        ${o.status === 'pending' ? `<button class="order-action" type="button" onclick="cancelOrder('${o.id}')">Cancel</button>` : ''}
+        ${o.status === 'delivered' ? `<button class="order-action" type="button" onclick="showToast('Thanks for your feedback!')">Rate</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+window.cancelOrder = async function(id) {
+  if (!confirm('Cancel this order?')) return;
+  const { error } = await supabaseClient
+    .from('buyer_orders')
+    .update({ status: 'cancelled' })
+    .eq('id', id)
+    .eq('buyer_id', currentUser.id);
+  if (error) { showToast(error.message); return; }
+  showToast('Order cancelled.');
+  loadOrders();
+};
+
+/* ── Products (from listings) ── */
+async function loadProducts() {
+  const results = await Promise.all([
+    supabaseClient.from('fruits').select('*').eq('status', 'active').order('created_at', { ascending: false }).limit(4),
+    supabaseClient.from('vegetables').select('*').eq('status', 'active').order('created_at', { ascending: false }).limit(4),
+    supabaseClient.from('grains').select('*').eq('status', 'active').order('created_at', { ascending: false }).limit(4),
+  ]);
+
+  const products = [];
+  ['fruits', 'vegetables', 'grains'].forEach((cat, i) => {
+    (results[i].data || []).forEach(row => products.push({ ...row, _category: cat }));
+  });
+  products.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+  const top = products.slice(0, 8);
+
+  if (!top.length) {
+    $('productGrid').innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="emoji">🌾</div>No active listings yet.</div>`;
+    return;
+  }
+
+  $('productGrid').innerHTML = top.map(p => {
+    const emoji = CATEGORY_EMOJI[p._category] || '📦';
+    const catLabel = p._category === 'fruits' ? 'Fruit' : p._category === 'vegetables' ? 'Veg' : 'Grain';
+    return `
+    <div class="product">
+      <div class="product-image">
+        <span class="cat-badge">${catLabel}</span>
+        ${emoji}
+      </div>
+      <div class="product-body">
+        <h3>${escapeHtml(p.name)}</h3>
+        <div class="price">${fmtMoney(p.price)} <small>/ ${p.unit || 'kg'}</small></div>
+        <div class="seller-row">
+          <div class="seller-name">${escapeHtml(p.seller_name || 'Seller')}</div>
+          <div style="font-size:10px;margin-top:2px">${escapeHtml(p.location || '')}</div>
+        </div>
+        <div class="product-foot">
+          <button class="add-cart" type="button"
+            data-id="${p.id}"
+            data-cat="${p._category}"
+            data-name="${escapeHtml(p.name)}"
+            data-seller="${escapeHtml(p.seller_name || 'Seller')}"
+            data-seller-id="${p.seller_id || ''}"
+            data-price="${p.price}"
+            data-unit="${p.unit || 'kg'}"
+            data-location="${escapeHtml(p.location || '')}">
+            Order Now
+          </button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  document.querySelectorAll('.add-cart').forEach(btn => {
+    btn.addEventListener('click', () => placeOrder(btn));
+  });
+}
+
+async function placeOrder(btn) {
+  const qty = prompt('Quantity to order?', '1');
+  if (qty === null) return;
+  const quantity = parseFloat(qty);
+  if (!quantity || quantity <= 0) { showToast('Enter a valid quantity.'); return; }
+
+  const unitPrice = parseFloat(btn.dataset.price);
+  const total = unitPrice * quantity;
+
+  btn.disabled = true;
+  btn.textContent = 'Ordering…';
+
+  try {
+    // Optional: debit wallet if enough balance
+    // For now we just create the order; payment can be handled later
+    const payload = {
+      buyer_id: currentUser.id,
+      seller_id: btn.dataset.sellerId || null,
+      seller_name: btn.dataset.seller,
+      product_name: btn.dataset.name,
+      product_category: btn.dataset.cat,
+      product_id: btn.dataset.id,
+      quantity,
+      unit: btn.dataset.unit,
+      unit_price: unitPrice,
+      total_amount: total,
+      status: 'pending',
+      location: btn.dataset.location || null
+    };
+
+    const { error } = await supabaseClient.from('buyer_orders').insert(payload);
+    if (error) throw error;
+
+    showToast(`Order placed: ${btn.dataset.name} × ${quantity}`);
+    await loadOrders();
+  } catch (err) {
+    console.error(err);
+    showToast(err.message || 'Could not place order.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Order Now';
+  }
+}
+
+/* ── Wallet ── */
+function openWallet() {
+  $('modalWalletBalance').textContent = fmtMoney(buyerProfile.wallet_balance);
+  $('topupAmount').value = '';
+  $('walletOverlay').classList.add('show');
+}
+$('walletBtn').addEventListener('click', openWallet);
+$('openWalletBtn').addEventListener('click', openWallet);
+$('qaWallet').addEventListener('click', openWallet);
+$('menuWallet').addEventListener('click', () => { $('profilePanel').classList.remove('show'); openWallet(); });
+$('walletCloseBtn').addEventListener('click', () => $('walletOverlay').classList.remove('show'));
+$('walletOverlay').addEventListener('click', e => { if (e.target.id === 'walletOverlay') $('walletOverlay').classList.remove('show'); });
+
+$('topupBtn').addEventListener('click', async () => {
+  const amount = parseFloat($('topupAmount').value);
+  if (!amount || amount <= 0) { showToast('Enter a valid amount.'); return; }
+
+  $('topupBtn').disabled = true;
+  $('topupBtn').textContent = 'Adding…';
+
+  try {
+    // Direct update (works with current RLS). Prefer RPC if you set it up.
+    const newBal = Number(buyerProfile.wallet_balance || 0) + amount;
+    const { error } = await supabaseClient
+      .from('buyers')
+      .update({ wallet_balance: newBal })
+      .eq('id', currentUser.id);
+
+    if (error) throw error;
+
+    buyerProfile.wallet_balance = newBal;
+    renderUserUI();
+    showToast(`Added ${fmtMoney(amount)} to wallet.`);
+    $('walletOverlay').classList.remove('show');
+  } catch (err) {
+    console.error(err);
+    showToast(err.message || 'Could not update wallet. Make sure you have a row in the buyers table.');
+  } finally {
+    $('topupBtn').disabled = false;
+    $('topupBtn').textContent = 'Add Funds';
+  }
+});
+
+/* ── UI events ── */
+$('profileTrigger').addEventListener('click', e => {
+  e.stopPropagation();
+  $('profilePanel').classList.toggle('show');
+});
+$('profilePanel').addEventListener('click', e => e.stopPropagation());
+document.addEventListener('click', () => $('profilePanel').classList.remove('show'));
+
+$('logoutBtn').addEventListener('click', async () => {
+  await supabaseClient.auth.signOut();
+  window.location.href = '/login.html';
+});
+
+document.querySelectorAll('#orderTabs .order-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('#orderTabs .order-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    orderFilter = tab.dataset.filter;
+    renderOrders();
+  });
+});
+
+$('refreshOrders').addEventListener('click', () => { loadOrders(); showToast('Orders refreshed.'); });
+$('qaOrders').addEventListener('click', () => { document.getElementById('orders').scrollIntoView({ behavior: 'smooth' }); });
+$('menuOrders').addEventListener('click', () => { $('profilePanel').classList.remove('show'); document.getElementById('orders').scrollIntoView({ behavior: 'smooth' }); });
+
+['browseBtn', 'stripBrowseBtn', 'qaBrowse'].forEach(id => {
+  $(id).addEventListener('click', () => showToast('Open your marketplace page here.'));
+});
+
+document.querySelectorAll('#mainTabs .tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('#mainTabs .tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const el = document.getElementById(tab.dataset.scroll);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+$('searchBtn').addEventListener('click', () => {
+  const q = $('searchInput').value.trim();
+  if (q) showToast(`Searching for "${q}"…`);
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') $('walletOverlay').classList.remove('show');
+});
+
+init();
+</script>
+</body>
+</html>

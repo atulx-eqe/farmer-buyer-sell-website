@@ -1,0 +1,233 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FarmConnect — Fruits</title><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{--g:#2e7d32;--gd:#245f27;--gf:#66bb6a;--c:#fffdf5;--y:#f9a825;--i:#26332a;--m:#6b7c6e;--p:#e8f5e9;--b:#c8e6c9;--l:#e6eee7}*{box-sizing:border-box;margin:0;padding:0}body{font:14px Inter,sans-serif;color:var(--i);background:#fafbf8}button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1240px,calc(100% - 40px));margin:auto}.top{background:var(--c);border-bottom:1px solid var(--b)}.head{height:72px;display:flex;align-items:center;gap:20px}.brand{display:flex;align-items:center;gap:10px;min-width:220px}.logo{width:44px;height:44px}.brand-name{font:700 21px 'Playfair Display';color:var(--g)}.tag{display:block;margin-top:4px;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--m)}.search,.loc{height:44px;border:1px solid var(--b);background:#fff;border-radius:8px}.search{flex:1;display:flex;overflow:hidden}.search input{flex:1;border:0;outline:0;padding:0 16px}.search button{width:50px;border:0;background:var(--g);color:#fff;font-size:18px}.loc{min-width:160px;display:flex;align-items:center;gap:8px;padding:0 12px;text-align:left}.loc small{display:block;font-size:9px;color:var(--m)}.loc strong{font-size:12px}.actions{display:flex;align-items:center;gap:7px}.icon,.profile{height:44px;min-width:56px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:18px}.icon span,.profile span:last-child{font-size:9px;color:var(--m)}.sell{height:44px;padding:0 15px;border:2px solid var(--g);border-radius:8px;background:#fff;color:var(--g);font-weight:700;box-shadow:3px 3px 0 var(--y)}.profile{font-size:9px}.avatar{width:29px;height:29px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--g);color:#fff;font-size:10px;font-weight:700;overflow:hidden;border:2px solid #fff;box-shadow:0 0 0 1px var(--b)}.avatar img{width:100%;height:100%;object-fit:cover}.cats{display:flex;gap:8px;overflow:auto;padding:9px 0;border-top:1px solid #edf2ed;background:#fff}.cat{border:1px solid #dfe8e0;background:#fff;border-radius:20px;padding:9px 15px;color:#4f5f53;font-size:12px;white-space:nowrap}.cat.active{background:var(--g);border-color:var(--g);color:#fff;font-weight:600}main{padding:25px 0 65px}.crumb{font-size:11px;color:var(--m);margin-bottom:15px}.crumb b{color:var(--g)}.title{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px}.title h1{font:700 31px 'Playfair Display'}.title p{font-size:12px;color:var(--m);margin-top:5px}.sort,.filter{height:38px;border:1px solid var(--b);border-radius:7px;background:#fff;padding:0 12px;font-size:12px}.filter{display:none}.grid{display:grid;grid-template-columns:220px 1fr;gap:24px}.filters{background:#fff;border:1px solid var(--b);border-radius:8px;height:max-content}.fh{padding:15px;border-bottom:1px solid var(--l);display:flex;justify-content:space-between;font-size:13px}.clear{border:0;background:none;color:var(--g);font-size:10px}.fg{padding:14px 15px;border-bottom:1px solid var(--l)}.fg h3{font-size:11px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}.fg label{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--m);margin:8px 0}.fg input[type=checkbox]{accent-color:var(--g)}.range{display:grid;grid-template-columns:1fr 1fr;gap:7px}.range input,.fg select{height:33px;width:100%;border:1px solid var(--b);border-radius:5px;padding:0 8px;font-size:11px;background:#fff}.result{display:flex;justify-content:space-between;color:var(--m);font-size:11px;margin-bottom:12px}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.product{background:#fff;border:1px solid #dce7de;border-radius:7px;overflow:hidden;transition:.18s}.product:hover{transform:translateY(-2px);border-color:var(--gf);box-shadow:0 8px 24px rgba(38,51,42,.09)}.pic{height:145px;background-size:cover;background-position:center;position:relative}.badge{position:absolute;left:9px;bottom:8px;background:var(--y);color:#fff;border-radius:4px;padding:4px 7px;font-size:8px;font-weight:700}.wish{position:absolute;right:9px;top:9px;width:34px;height:34px;border-radius:50%;border:1px solid #d9e2da;background:#fff;font-size:19px}.wish.active{color:#c94b45}.body{padding:12px}.body h3{font:600 17px 'Playfair Display';margin-bottom:5px}.price{font-size:16px;font-weight:700;color:var(--g)}.price small,.qty,.where{font-size:10px;color:var(--m)}.seller{margin-top:10px;padding-top:9px;border-top:1px solid var(--l);font-size:10px}.trust{font-size:9px;margin-top:4px}.verified{color:var(--g);font-weight:600}.star{color:var(--y)}.foot{display:flex;justify-content:space-between;margin-top:8px;font-size:9px}.avail{color:var(--g);font-weight:600}.empty{display:none;text-align:center;padding:50px;color:var(--m)}.strip{margin-top:54px;background:var(--g);color:#fff;border-radius:9px;padding:29px 34px;display:flex;justify-content:space-between;align-items:center}.strip h2{font:600 27px 'Playfair Display'}.strip p{font-size:11px;color:#d7ead8;margin-top:5px}.strip .sell{background:#fff}.panel{position:absolute;right:20px;top:66px;width:310px;background:var(--c);border:1px solid var(--b);border-radius:12px;box-shadow:0 18px 50px rgba(38,51,42,.18);display:none;z-index:50;overflow:hidden}.panel.show{display:block;animation:drop .24s ease}.panel-head{padding:18px;background:#fff;display:flex;gap:12px;border-bottom:1px solid var(--l)}.panel-avatar{width:52px;height:52px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;overflow:hidden}.panel-avatar img{width:100%;height:100%;object-fit:cover}.panel-menu{padding:7px}.panel-menu button{width:100%;border:0;background:transparent;text-align:left;padding:10px;border-radius:7px;font-size:11px}.panel-menu button:hover{background:var(--p);color:var(--g)}.overlay{position:fixed;inset:0;background:#19251c7a;display:none;align-items:center;justify-content:center;padding:20px;z-index:100}.overlay.show{display:flex}.modal{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--c);border-radius:10px;padding:28px;position:relative;animation:rise .35s ease}.close{position:absolute;right:14px;top:14px;border:1px solid var(--b);border-radius:50%;background:#fff;width:34px;height:34px;font-size:18px}.kicker{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--g);font-weight:700;margin-bottom:5px}.modal h2{font:600 28px 'Playfair Display'}.modal>p{font-size:11px;color:var(--m);line-height:1.55;margin:5px 0 18px}.note{display:flex;gap:9px;background:var(--p);border:1px solid var(--b);border-radius:7px;padding:11px;margin-bottom:18px;font-size:10px;color:var(--g)}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:10px;font-weight:600}.field input,.field select{height:38px;border:1px solid var(--b);border-radius:6px;padding:0 10px;font-size:11px}.submit{height:40px;border:0;border-radius:7px;background:var(--g);color:#fff;font-size:11px;font-weight:700;grid-column:1/-1;margin-top:6px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#26332a;color:#fff;padding:11px 16px;border-radius:7px;font-size:11px;opacity:0;transition:.25s;z-index:150}.toast.show{opacity:1;transform:translate(-50%,0)}@keyframes drop{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:1050px){.products{grid-template-columns:repeat(3,1fr)}}@media(max-width:760px){.wrap{width:calc(100% - 28px)}.head{height:auto;padding:12px 0;flex-wrap:wrap}.brand{min-width:0;flex:1}.loc{order:3;flex:1}.search{order:4;flex-basis:100%}.grid{display:block}.filters{display:none}.filter{display:block}.products{grid-template-columns:repeat(2,1fr);gap:10px}.title{align-items:start;flex-direction:column;gap:12px}.strip{align-items:start;flex-direction:column;gap:16px}.strip .sell{width:100%}}@media(max-width:430px){.products{grid-template-columns:1fr}}
+.buy-btn{width:100%;margin-top:10px;height:34px;border:0;border-radius:6px;background:var(--g);color:#fff;font-size:12px;font-weight:700}.buy-btn:hover{background:var(--gd)}</style><style>.cats{display:none}</style></head><body>
+<header class="top"><div class="wrap head"><a class="brand" href="#"><svg class="logo" viewBox="0 0 100 100"><ellipse cx="50" cy="76" rx="37" ry="17" fill="#4CAF50"/><path d="M20 82Q50 96 80 82v8Q50 103 20 90Z" fill="#8D6E63"/><rect x="47" y="32" width="6" height="44" rx="3" fill="#2E7D32"/><path d="M50 45Q28 30 22 10Q42 18 50 45Z" fill="#43A047"/><path d="M50 52Q72 38 76 16Q56 26 50 52Z" fill="#66BB6A"/><circle cx="50" cy="22" r="10" fill="#2E7D32"/><circle cx="62" cy="54" r="3" fill="#F9A825"/><circle cx="70" cy="48" r="3" fill="#F9A825"/><circle cx="75" cy="58" r="3" fill="#F9A825"/></svg><div><span class="brand-name">FarmConnect</span><span class="tag">Farm to Market Connect</span></div></a><button class="loc" id="locationBtn">⌖ <span><small>Location</small><strong>Select location</strong></span></button><div class="search"><input id="search" placeholder="Search fruits, farmers..." autocomplete="off"><button>⌕</button></div><div class="actions"><button class="icon" id="wishlist">♡<span>Wishlist</span></button><button class="sell" id="sell">＋ LIST PRODUCT</button><button class="sell" id="loginBtn" style="display:none">Login</button><button class="profile" id="profile" style="display:none"><span class="avatar" id="avatar">U</span><span>Profile</span></button></div></div><div class="wrap cats"><button class="cat active" data-cat="All">🍎 All fruits</button><button class="cat" data-cat="Mangoes">🥭 Mangoes</button><button class="cat" data-cat="Bananas">🍌 Bananas</button><button class="cat" data-cat="Citrus">🍊 Citrus</button><button class="cat" data-cat="Apples">🍎 Apples</button><button class="cat" data-cat="Grapes">🍇 Grapes</button><button class="cat" data-cat="Guava">🍐 Guava</button></div></header>
+<main><div class="wrap"><div class="crumb">Home / <b>Fruits</b></div><div class="title"><div><h1>Fresh fruits from Indian farms</h1><p>Buy directly from verified farmers and fruit growers.</p></div><div><button class="filter" id="filter">☰ Filters</button> <select class="sort" id="sort"><option value="featured">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option><option value="rating">Top rated</option></select></div></div><div class="grid"><aside class="filters" id="filters"><div class="fh"><b>Filter fruits</b><button class="clear" id="clear">Clear all</button></div><div class="fg"><h3>Fruit type</h3><label><input class="fc" type="checkbox" value="Mangoes"> Mangoes</label><label><input class="fc" type="checkbox" value="Bananas"> Bananas</label><label><input class="fc" type="checkbox" value="Citrus"> Citrus</label><label><input class="fc" type="checkbox" value="Apples"> Apples</label><label><input class="fc" type="checkbox" value="Grapes"> Grapes</label></div><div class="fg"><h3>Price per kg</h3><div class="range"><input id="min" type="number" placeholder="Min ₹"><input id="max" type="number" placeholder="Max ₹"></div></div><div class="fg"><h3>Seller type</h3><label><input id="organic" type="checkbox"> Organic certified</label></div></aside><section><div class="result"><span id="count"></span><span>Prices updated today</span></div><div class="products" id="products"></div><div class="empty" id="empty">No fruits match these filters.</div></section></div><section class="strip"><div><h2>Have fruits to sell?</h2><p>Reach buyers looking for fresh, traceable harvests.</p></div><button class="sell" id="sell2">＋ LIST YOUR PRODUCT</button></section></div></main>
+<div class="panel" id="panel"><div class="panel-head"><div class="panel-avatar" id="panelAvatar">U</div><div><b id="pname">Your name</b><p id="pemail" style="font-size:10px;color:var(--m)"></p></div></div><div class="panel-menu"><button id="edit">✏️ Edit profile</button><button id="orders">📦 My Orders</button><button id="saved">♡ My Wishlist</button><button id="logout">↪ Logout</button></div></div>
+<div class="overlay" id="verifyOverlay"><div class="modal"><button class="close" data-close="verifyOverlay">×</button><div class="kicker">Seller verification</div><h2>Verify before you list</h2><p>Verification is required to keep FarmConnect safe and help buyers trust your listings.</p><div class="note">✓ Keep a valid government ID ready.</div><form class="form" id="verifyForm"><div class="field"><label>Full name</label><input id="vname" required placeholder="Enter your name"></div><div class="field"><label>Phone number</label><input id="vphone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number"></div><div class="field full"><label>Government proof</label><select id="vproof" required><option value="">Choose an ID type</option><option>Aadhaar card</option><option>Voter ID</option><option>PAN card</option><option>Driving licence</option><option>Passport</option></select></div><div class="field full"><label>Upload proof</label><input id="vfile" required type="file" accept="image/*,.pdf"></div><button class="submit" type="submit">Continue to list product</button></form></div></div>
+<div class="overlay" id="sellOverlay"><div class="modal"><button class="close" data-close="sellOverlay">×</button><div class="kicker">Farmer listing</div><h2>List your product</h2><p>Add the practical details buyers need. You can update your listing later.</p><form class="form" id="sellForm"><div class="field"><label>Product name</label><input required id="fName" placeholder="e.g. Alphonso Mangoes"></div><div class="field"><label>Category</label><select required id="fCategory"><option value="">Choose category</option><option>Mangoes</option><option>Bananas</option><option>Citrus</option><option>Apples</option><option>Grapes</option><option>Guava</option><option>Other</option></select></div><div class="field"><label>Price</label><input required id="fPrice" type="number" min="0" placeholder="₹ Price per kg"></div><div class="field"><label>Quantity</label><input required id="fQuantity" type="number" min="0" placeholder="Available quantity (kg)"></div><div class="field"><label>Location</label><input required id="fLocation" placeholder="City"></div><div class="field"><label>State</label><input id="fState" placeholder="State"></div><div class="field full"><label>Photos</label><input type="file" id="fPhotos" accept="image/*" multiple></div><div class="field full"><label>Description</label><textarea id="fDescription" placeholder="Tell buyers about freshness, quality, harvest date, packing, etc." style="min-height:70px;border:1px solid var(--b);border-radius:6px;padding:8px 10px;font:inherit"></textarea></div><div class="field"><label>Organic</label><select id="fOrganic"><option value="false">No</option><option value="true">Yes</option></select></div><button class="submit" type="submit" id="submitListingBtn">Publish Product Listing</button></form></div></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ══════════════════════════════════════
+   SUPABASE CONFIG — same project as register/login
+   ══════════════════════════════════════ */
+const SUPABASE_URL = 'https://xxaehxzsgxrihsbxkspg.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_Ra5Nss03lCI4Sj5ynl5yWg_SlA0zFqj';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let currentUser = null;    // the logged-in auth user
+let currentProfile = null; // the matching row from public.profiles
+let data = [];             // populated from the fruits table, no dummy data
+let cat='All', wish=new Set;
+const $=id=>document.getElementById(id), money=n=>'₹'+Number(n).toLocaleString('en-IN');
+
+function debounce(fn, ms) {
+  let t;
+  return function (...args) {
+    clearTimeout(t);
+    t = setTimeout(() => fn.apply(this, args), ms);
+  };
+}
+
+
+function toast(m){$('toast').textContent=m;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
+
+function timeAgo(iso){
+  const diff = Date.now() - new Date(iso).getTime();
+  const mins = Math.floor(diff/60000);
+  if (mins < 1) return "Just now";
+  if (mins < 60) return `${mins} min${mins>1?'s':''} ago`;
+  const hrs = Math.floor(mins/60);
+  if (hrs < 24) return `${hrs} hour${hrs>1?'s':''} ago`;
+  const days = Math.floor(hrs/24);
+  if (days === 1) return "Yesterday";
+  if (days < 7) return `${days} days ago`;
+  return new Date(iso).toLocaleDateString("en-IN", { day:'numeric', month:'short' });
+}
+
+// Maps a row from public.fruits into the shape render() expects.
+function mapFruitRow(g){
+  return {
+    id: g.id,
+    seller_id: g.seller_id,
+    unit: g.unit || 'kg',
+    n: g.name, c: g.category, p: Number(g.price), q: Number(g.quantity),
+    l: g.location, s: g.state || '', seller: g.seller_name,
+    f: 0, r: Number(g.rating) || 0,
+    i: (g.images && g.images.length) ? g.images[0] : 'https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=700&q=82',
+    date: timeAgo(g.created_at), desc: g.description || 'No description provided.'
+  };
+}
+
+async function loadFruits(){
+  const { data: rows, error } = await supabaseClient
+    .from('fruits')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) { toast('Could not load products: ' + error.message); return; }
+  data = (rows || []).map(mapFruitRow);
+  render();
+}
+
+async function loadCurrentUser(){
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  if (!user) {
+    currentUser = null; currentProfile = null;
+    $('profile').style.display = 'none';
+    $('loginBtn').style.display = '';
+    return;
+  }
+
+  currentUser = user;
+  $('loginBtn').style.display = 'none';
+  $('profile').style.display = '';
+
+  const { data: profileRow, error } = await supabaseClient
+    .from('profiles').select('*').eq('id', user.id).single();
+  if (error) return;
+
+  currentProfile = profileRow;
+  const name = profileRow.full_name || user.email || 'User';
+  const initials = name.trim().split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('') || 'U';
+  const email = profileRow.email || user.email || '';
+  [$('avatar'), $('panelAvatar')].forEach(el=>{
+    if (profileRow.avatar_url) el.innerHTML = `<img src="${profileRow.avatar_url}" alt="">`;
+    else el.textContent = initials;
+  });
+  $('pname').textContent = name;
+  $('pemail').textContent = email;
+}
+
+function render(){
+  let q=$('search').value.toLowerCase().trim(),cs=[...document.querySelectorAll('.fc:checked')].map(x=>x.value.toLowerCase()),mi=+$('min').value||0,ma=+$('max').value||Infinity,so=$('sort').value;
+  let a=data.filter(x=>{
+    const hay=`${x.n} ${x.c} ${x.l} ${x.s} ${x.seller}`.toLowerCase();
+    const topCatOk=(cat==='All'||(x.c||'').toLowerCase().includes(cat.toLowerCase())||(x.n||'').toLowerCase().includes(cat.toLowerCase()));
+    const sideOk=!cs.length||cs.some(c=>(x.c||'').toLowerCase().includes(c)||(x.n||'').toLowerCase().includes(c));
+    const searchOk=!q||hay.includes(q);
+    const priceOk=x.p>=mi&&x.p<=ma;
+    return topCatOk&&sideOk&&searchOk&&priceOk;
+  });
+  if(so==='low')a.sort((x,y)=>x.p-y.p);if(so==='high')a.sort((x,y)=>y.p-x.p);if(so==='rating')a.sort((x,y)=>y.r-x.r);
+  $('count').textContent=`${a.length} product${a.length===1?'':'s'} found`;
+  $('products').innerHTML=a.map(x=>`<article class="product"><div class="pic" style="background-image:url('${x.i}')">${x.f?'<span class="badge">Featured</span>':''}<button class="wish ${wish.has(x.n)?'active':''}" data-w="${x.n}">${wish.has(x.n)?'♥':'♡'}</button></div><div class="body"><h3>${x.n}</h3><div class="price">${money(x.p)} <small>/ ${x.unit||'kg'}</small></div><div class="qty">${x.q} ${x.unit||'kg'} available</div><div class="seller">Farmer: <b>${x.seller||'Verified grower'}</b><div class="trust"><span class="verified">✓ Verified</span> <span class="star">★</span> ${x.r}</div></div><div class="where">⌖ ${x.l}${x.s?', '+x.s:''}</div><div class="foot"><span class="avail">● Available now</span><span>${x.date||'Today'}</span></div><button class="buy-btn" type="button" data-id="${x.id}" data-seller-id="${x.seller_id||''}" data-seller="${(x.seller||'').replace(/"/g,'&quot;')}" data-name="${(x.n||'').replace(/"/g,'&quot;')}" data-price="${x.p}" data-unit="${x.unit||'kg'}" data-qty="${x.q}" data-location="${(x.l||'').replace(/"/g,'&quot;')}" data-category="${(x.c||'fruits').replace(/"/g,'&quot;')}" data-image="${(x.i||'').replace(/"/g,'&quot;')}">Buy now</button></div></article>`).join('');
+  $('empty').style.display=a.length?'none':'block';
+  document.querySelectorAll('.wish').forEach(b=>b.onclick=e=>{e.stopPropagation();wish.has(b.dataset.w)?wish.delete(b.dataset.w):wish.add(b.dataset.w);render()});
+  document.querySelectorAll('.buy-btn').forEach(b=>b.onclick=e=>{e.stopPropagation(); buyProduct(b);})
+}
+
+document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));b.classList.add('active');cat=b.dataset.cat;render()});
+const debouncedRender=debounce(render,300);$('search').addEventListener('input',debouncedRender);['sort','min','max'].forEach(id=>$(id).addEventListener('input',render));$('sort').addEventListener('change',render);
+document.querySelectorAll('.fc').forEach(x=>x.onchange=render);
+$('clear').onclick=()=>{cat='All';document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));document.querySelector('.cat').classList.add('active');document.querySelectorAll('.fc').forEach(x=>x.checked=false);$('min').value='';$('max').value='';render()};
+$('filter').onclick=()=>$('filters').style.display=$('filters').style.display==='block'?'none':'block';
+
+async function goListProduct(){
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  if (!user) {
+    toast('Please log in to list a product');
+    setTimeout(()=>{ window.location.href='login.html'; }, 1000);
+    return;
+  }
+  const { data: profile } = await supabaseClient.from('profiles').select('is_verified').eq('id', user.id).single();
+  if (!profile || !profile.is_verified) {
+    toast('Verification required to list products');
+    setTimeout(()=>{ window.location.href='verification.html'; }, 1000);
+    return;
+  }
+  window.location.href = 'listing-fixed.html';
+}
+$('sell').onclick=goListProduct;$('sell2').onclick=goListProduct;
+$('verifyForm').onsubmit=e=>{
+  e.preventDefault();
+  $('verifyOverlay').classList.remove('show');
+  $('sellOverlay').classList.add('show');
+  toast('Verification submitted — complete your fruit listing');
+  e.target.reset();
+};
+
+$('sellForm').onsubmit=async e=>{
+  e.preventDefault();
+  if (!currentUser) { toast('You must be logged in to list a product.'); return; }
+
+  const name = $('fName').value.trim();
+  const category = $('fCategory').value;
+  const price = Number($('fPrice').value);
+  const quantity = Number($('fQuantity').value);
+  const location = $('fLocation').value.trim();
+  const state = $('fState').value.trim();
+  const description = $('fDescription').value.trim();
+  const organic = $('fOrganic').value === 'true';
+  const files = $('fPhotos').files;
+
+  if (!name || !category || !price || !quantity || !location) { toast('Please fill in all required fields.'); return; }
+
+  const submitBtn = $('submitListingBtn');
+  submitBtn.disabled = true; submitBtn.textContent = 'Publishing…';
+
+  const imageUrls = [];
+  for (const file of files) {
+    const path = `${currentUser.id}/${Date.now()}_${file.name}`;
+    const { error: uploadError } = await supabaseClient.storage.from('fruit-images').upload(path, file);
+    if (uploadError) { toast('Photo upload failed: ' + uploadError.message); submitBtn.disabled=false; submitBtn.textContent='Publish Product Listing'; return; }
+    const { data: { publicUrl } } = supabaseClient.storage.from('fruit-images').getPublicUrl(path);
+    imageUrls.push(publicUrl);
+  }
+
+  const { error } = await supabaseClient.from('fruits').insert({
+    seller_id: currentUser.id,
+    seller_name: (currentProfile && currentProfile.full_name) || 'FarmConnect seller',
+    name, category, price, quantity, unit: 'kg', location, state,
+    description, organic, images: imageUrls
+  });
+
+  submitBtn.disabled = false; submitBtn.textContent = 'Publish Product Listing';
+  if (error) { toast('Could not publish listing: ' + error.message); return; }
+
+  $('sellOverlay').classList.remove('show');
+  e.target.reset();
+  toast('Product listing published!');
+  loadFruits();
+};
+
+$('profile').onclick=e=>{e.stopPropagation();$('panel').classList.toggle('show')};
+document.addEventListener('click',()=> $('panel').classList.remove('show'));
+$('panel').onclick=e=>e.stopPropagation();
+$('wishlist').onclick=()=>toast(wish.size?`${wish.size} saved fruit${wish.size>1?'s':''}`:'Your wishlist is empty');
+$('locationBtn').onclick=()=>toast('Location picker coming next');
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove('show'));
+$('edit').onclick=()=>toast('Edit profile is available from your account settings');
+$('orders').onclick=$('saved').onclick=()=>toast('This option will be connected later');
+$('logout').onclick=async()=>{ await supabaseClient.auth.signOut(); window.location.href='login.html'; };
+$('loginBtn').onclick=()=>{ window.location.href='login.html'; };
+$('vphone').oninput=()=>$('vphone').value=$('vphone').value.replace(/\D/g,'');
+
+
+function buyProduct(btn){
+  if (!currentUser) {
+    toast('Please log in to buy');
+    setTimeout(()=>{ window.location.href='login.html'; }, 1000);
+    return;
+  }
+  const product = {
+    id: btn.dataset.id,
+    seller_id: btn.dataset.sellerId || null,
+    seller_name: btn.dataset.seller || 'Seller',
+    name: btn.dataset.name,
+    price: Number(btn.dataset.price),
+    unit: btn.dataset.unit || 'kg',
+    quantity: Number(btn.dataset.qty),
+    location: btn.dataset.location || '',
+    category: 'fruits',
+    image: btn.dataset.image || ''
+  };
+  sessionStorage.setItem('fc_checkout_product', JSON.stringify(product));
+  window.location.href = 'checkout.html';
+}
+
+loadCurrentUser();
+loadFruits();
+</script></body></html>

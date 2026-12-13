@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FarmConnect — Seller Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: Inter, sans-serif; background: #fafbf8; color: var(--charcoal); font-size: 14px; }
+button, input, select { font: inherit; }
+button { cursor: pointer; border: none; }
+a { text-decoration: none; color: inherit; }
+.container { width: min(1160px, calc(100% - 40px)); margin: auto; }
+
+:root {
+  --green-deep: #2E7D32;
+  --green-dark: #245F27;
+  --green-fresh: #66BB6A;
+  --cream: #FFFDF5;
+  --yellow: #F9A825;
+  --coral: #D9694F;
+  --charcoal: #26332A;
+  --muted: #6B7C6E;
+  --pale-green: #E8F5E9;
+  --border: #C8E6C9;
+  --line: #e6eee7;
+  --red: #c94b45;
+  --shadow: 0 18px 44px rgba(38, 51, 42, .13);
+}
+
+/* Header */
+.top-header { background: var(--cream); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+.header-main { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { width: 40px; height: 40px; flex: none; }
+.brand-name { font-family: "Playfair Display", serif; color: var(--green-deep); font-size: 19px; line-height: 1; display: block; font-weight: 700; }
+.brand-tag { display: block; margin-top: 3px; font-size: 8px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+.header-actions { display: flex; align-items: center; gap: 8px; position: relative; }
+.icon-btn {
+  min-width: 52px; height: 42px; background: transparent;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  font-size: 16px; color: var(--charcoal); border-radius: 8px; position: relative;
+  transition: color .15s;
+}
+.icon-btn span { font-size: 9px; color: var(--muted); font-weight: 500; }
+.icon-btn:hover, .icon-btn:hover span { color: var(--green-deep); }
+.wallet-badge {
+  position: absolute; top: 2px; right: 4px;
+  background: var(--yellow); color: var(--charcoal);
+  font-size: 8px; font-weight: 700; padding: 1px 5px; border-radius: 10px;
+}
+.list-btn {
+  height: 40px; padding: 0 14px; border-radius: 8px;
+  border: 2px solid var(--green-deep); background: #fff; color: var(--green-deep);
+  font-weight: 700; font-size: 12px; box-shadow: 3px 3px 0 var(--yellow);
+  transition: .15s;
+}
+.list-btn:hover { background: var(--pale-green); transform: translateY(-1px); }
+
+/* Profile trigger + panel (like buyer) */
+.profile-trigger {
+  min-width: 52px; height: 42px; background: transparent;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  font-size: 9px; font-weight: 500; color: var(--charcoal); position: relative;
+}
+.profile-trigger:hover { color: var(--green-deep); }
+.profile-avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--green-deep); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700;
+  border: 2px solid #fff; box-shadow: 0 0 0 1px var(--border);
+  overflow: hidden;
+}
+.profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.profile-panel {
+  position: absolute; right: 0; top: 54px; width: 270px; z-index: 120;
+  background: var(--cream); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 18px 50px rgba(38,51,42,.18); overflow: hidden;
+  opacity: 0; visibility: hidden; transform: translateY(12px) scale(.97);
+  transition: opacity .28s ease, transform .34s cubic-bezier(.22,1.1,.36,1), visibility 0s linear .28s;
+}
+.profile-panel.show {
+  opacity: 1; visibility: visible; transform: translateY(0) scale(1);
+  transition: opacity .28s ease, transform .34s cubic-bezier(.22,1.1,.36,1);
+}
+.profile-panel-head {
+  padding: 14px; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 12px; background: #fff;
+}
+.profile-panel-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--green-deep); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 15px; flex: none;
+  border: 2px solid #fff; box-shadow: 0 0 0 1px var(--border); overflow: hidden;
+}
+.profile-panel-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.profile-panel-head h3 { font-size: 13px; margin-bottom: 2px; }
+.profile-panel-head p { font-size: 10px; color: var(--muted); }
+.profile-menu { padding: 6px; }
+.profile-menu button {
+  width: 100%; border: 0; background: transparent; border-radius: 7px;
+  padding: 10px 11px; display: flex; align-items: center; gap: 10px;
+  text-align: left; color: var(--charcoal); font-size: 12px;
+}
+.profile-menu button:hover { background: var(--pale-green); color: var(--green-deep); }
+.profile-divider { height: 1px; background: var(--line); margin: 4px 0; }
+.profile-logout { color: var(--red) !important; }
+.profile-logout:hover { background: #fff0ee !important; }
+
+/* Page */
+.page-head { padding: 28px 0 4px; display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+.page-head h1 { font-family: "Playfair Display", serif; font-size: 28px; }
+.page-head p { margin-top: 5px; color: var(--muted); font-size: 13px; }
+.verified-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--pale-green); color: var(--green-deep);
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 7px 13px; font-size: 11px; font-weight: 700;
+}
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 20px 0; }
+.stat-card {
+  background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+  opacity: 0; transform: translateY(10px); animation: fadeUp .5s ease-out forwards;
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+.stat-card:hover { box-shadow: 0 10px 22px rgba(38,51,42,.09); transform: translateY(-2px); }
+.stat-card:nth-child(1) { animation-delay: .05s; }
+.stat-card:nth-child(2) { animation-delay: .1s; }
+.stat-card:nth-child(3) { animation-delay: .15s; }
+.stat-card:nth-child(4) { animation-delay: .2s; }
+.stat-card .label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; display: flex; justify-content: space-between; align-items: center; }
+.stat-card .value { font-family: "Playfair Display", serif; font-size: 22px; margin-top: 7px; }
+.stat-card.wallet { background: linear-gradient(135deg, var(--green-deep), var(--green-dark)); border-color: transparent; cursor: pointer; }
+.stat-card.wallet .label, .stat-card.wallet .value { color: #fff; }
+.stat-card.wallet .label span.link { font-size: 9.5px; text-decoration: underline; opacity: .85; font-weight: 600; text-transform: none; letter-spacing: 0; }
+
+section.panel { margin: 28px 0; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+.panel-head h2 { font-family: "Playfair Display", serif; font-size: 19px; }
+.panel-head .sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.add-btn {
+  background: var(--green-deep); color: #fff; border: 0; border-radius: 8px;
+  padding: 10px 16px; font-size: 12.5px; font-weight: 700;
+  display: flex; align-items: center; gap: 6px; transition: background .2s, transform .2s;
+}
+.add-btn:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+.chart-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px 16px; }
+.chart-bars { display: flex; align-items: flex-end; gap: 16px; height: 150px; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.bar-value { font-size: 10px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+.bar {
+  width: 100%; max-width: 34px; border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(to top, var(--green-deep), var(--green-fresh));
+  height: 0; animation: growBar 1s cubic-bezier(.2,.8,.25,1) forwards;
+}
+.bar.today { background: linear-gradient(to top, var(--yellow), #ffca4d); }
+@keyframes growBar { to { height: var(--h); } }
+.bar-label { margin-top: 8px; font-size: 10px; color: var(--muted); }
+
+.data-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--muted); padding: 12px 16px; border-bottom: 1px solid var(--border); background: #fbfdf9;
+}
+tbody td { padding: 13px 16px; font-size: 12.5px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr { opacity: 0; transform: translateY(8px); animation: fadeUp .45s ease-out forwards; }
+tbody tr:nth-child(1) { animation-delay: .08s; }
+tbody tr:nth-child(2) { animation-delay: .12s; }
+tbody tr:nth-child(3) { animation-delay: .16s; }
+tbody tr:nth-child(4) { animation-delay: .2s; }
+
+.prod-cell { display: flex; align-items: center; gap: 10px; }
+.prod-thumb {
+  width: 38px; height: 38px; border-radius: 8px; flex: none;
+  background: var(--pale-green); display: flex; align-items: center; justify-content: center; font-size: 18px;
+  object-fit: cover;
+}
+.prod-name { font-weight: 600; }
+.prod-cat { font-size: 10px; color: var(--muted); margin-top: 1px; text-transform: capitalize; }
+
+.badge { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; padding: 4px 9px; border-radius: 999px; display: inline-block; }
+.badge.active { background: var(--pale-green); color: var(--green-deep); }
+.badge.paused { background: #fff6e0; color: #B8860B; }
+.badge.pending { background: #fff6e0; color: #B8860B; }
+.badge.confirmed { background: #e3f2fd; color: #1565c0; }
+.badge.shipped { background: var(--pale-green); color: var(--green-deep); }
+.badge.delivered { background: var(--green-deep); color: #fff; }
+.badge.cancelled { background: #ffebee; color: #c62828; }
+
+.row-actions { display: flex; gap: 8px; }
+.row-actions button {
+  border: 1px solid var(--border); background: #fff; border-radius: 6px;
+  width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; color: var(--charcoal); transition: .15s;
+}
+.row-actions button:hover { background: var(--pale-green); border-color: var(--green-fresh); }
+.row-actions button.danger:hover { background: #fdece7; border-color: var(--coral); color: var(--coral); }
+
+.status-btn {
+  border: 1px solid var(--green-deep); background: #fff; color: var(--green-deep);
+  border-radius: 6px; padding: 6px 11px; font-size: 11px; font-weight: 700; transition: .15s;
+}
+.status-btn:hover { background: var(--green-deep); color: #fff; }
+.status-btn:disabled { border-color: var(--border); color: var(--muted); cursor: default; }
+.status-btn:disabled:hover { background: #fff; color: var(--muted); }
+
+.empty-row td { text-align: center; color: var(--muted); padding: 28px 16px !important; }
+
+/* Wallet modal */
+.overlay {
+  position: fixed; inset: 0; background: rgba(25,37,28,.48); z-index: 200;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  opacity: 0; visibility: hidden; transition: .2s;
+}
+.overlay.show { opacity: 1; visibility: visible; }
+.modal-box {
+  width: min(400px, 100%); background: var(--cream); border-radius: 12px;
+  box-shadow: 0 25px 70px rgba(0,0,0,.2); padding: 24px;
+}
+.modal-box h2 { font-family: "Playfair Display", serif; font-size: 20px; margin-bottom: 6px; }
+.modal-box .sub { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+.wallet-balance-big { font-family: "Playfair Display", serif; font-size: 34px; color: var(--green-deep); text-align: center; margin: 10px 0 18px; }
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 5px; }
+.field input {
+  width: 100%; height: 40px; border: 1px solid var(--border); border-radius: 8px;
+  padding: 0 12px; font-size: 13px; outline: 0; background: #fff;
+}
+.field input:focus { border-color: var(--green-deep); box-shadow: 0 0 0 3px rgba(46,125,50,.1); }
+.modal-actions { display: flex; gap: 10px; margin-top: 14px; }
+.btn-primary { flex: 1; height: 42px; border-radius: 8px; background: var(--green-deep); color: #fff; font-weight: 700; font-size: 13px; }
+.btn-primary:hover { background: var(--green-dark); }
+.btn-ghost { flex: 1; height: 42px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--charcoal); font-weight: 600; font-size: 13px; }
+
+.toast {
+  position: fixed; right: 22px; bottom: 22px; z-index: 250;
+  background: var(--charcoal); color: #fff; padding: 12px 17px; border-radius: 8px;
+  box-shadow: var(--shadow); font-size: 12px;
+  opacity: 0; visibility: hidden; transform: translateY(10px); transition: .3s; max-width: 320px;
+}
+.toast.show { opacity: 1; visibility: visible; transform: translateY(0); }
+
+.loading-bar {
+  height: 3px; background: var(--pale-green); position: relative; overflow: hidden;
+  border-radius: 2px; margin: 8px 0 0; display: none;
+}
+.loading-bar.show { display: block; }
+.loading-bar::after {
+  content: ''; position: absolute; left: -40%; width: 40%; height: 100%;
+  background: var(--green-deep); animation: load 1s ease infinite;
+}
+@keyframes load { to { left: 100%; } }
+
+@media (max-width: 900px) { .stat-row { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) {
+  .stat-row { grid-template-columns: 1fr; }
+  table, thead, tbody, th, td, tr { display: block; }
+  thead { display: none; }
+  tbody td { border-bottom: none; padding: 6px 16px; }
+  tbody tr { border-bottom: 1px solid var(--border); padding: 10px 0; }
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="container header-main">
+    <a class="brand" href="#">
+      <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+        <ellipse cx="50" cy="76" rx="37" ry="17" fill="#4CAF50"/>
+        <path d="M20 82 Q50 96 80 82 L80 90 Q50 103 20 90Z" fill="#8D6E63"/>
+        <rect x="47" y="32" width="6" height="44" rx="3" fill="#2E7D32"/>
+        <path d="M50 45 Q28 30 22 10 Q42 18 50 45Z" fill="#43A047"/>
+        <path d="M50 52 Q72 38 76 16 Q56 26 50 52Z" fill="#66BB6A"/>
+        <circle cx="50" cy="22" r="10" fill="#2E7D32"/>
+      </svg>
+      <span><span class="brand-name">FarmConnect</span><span class="brand-tag">Seller Portal</span></span>
+    </a>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="walletHeaderBtn" type="button" title="Wallet">
+        💰
+        <span>Wallet</span>
+        <span class="wallet-badge" id="walletBadge">₹0</span>
+      </button>
+
+      <button class="list-btn" id="listProductBtn" type="button">+ List Product</button>
+
+      <button class="profile-trigger" id="profileTrigger" type="button" aria-label="Profile">
+        <div class="profile-avatar" id="headerAvatar">—</div>
+        <span>Account</span>
+      </button>
+
+      <div class="profile-panel" id="profilePanel">
+        <div class="profile-panel-head">
+          <div class="profile-panel-avatar" id="panelAvatar">—</div>
+          <div>
+            <h3 id="panelName">Loading…</h3>
+            <p id="panelEmail"></p>
+          </div>
+        </div>
+        <div class="profile-menu">
+          <button type="button" id="menuListings">📦 My Listings</button>
+          <button type="button" id="menuOrders">🚚 Orders</button>
+          <button type="button" id="menuWallet">💰 Wallet</button>
+          <div class="profile-divider"></div>
+          <button type="button" class="profile-logout" id="logoutBtn">Log out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="loading-bar" id="loadingBar"></div>
+
+  <div class="page-head">
+    <div>
+      <h1>Seller Dashboard</h1>
+      <p>Welcome back, <strong id="sellerName">…</strong></p>
+    </div>
+    <span class="verified-chip" id="verifiedChip">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+      Verified Seller
+    </span>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="label">Total Listings</div>
+      <div class="value" id="statListings">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Active Orders</div>
+      <div class="value" id="statOrders">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Sales (Delivered)</div>
+      <div class="value" id="statSales">—</div>
+    </div>
+    <div class="stat-card wallet" id="walletStatCard">
+      <div class="label">Wallet Balance <span class="link">Manage →</span></div>
+      <div class="value" id="statWallet">—</div>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Sales — Last 7 Days</h2>
+        <div class="sub">Based on delivered orders</div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-bars" id="chartBars"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="listingsSection">
+    <div class="panel-head">
+      <div>
+        <h2>My Listings</h2>
+        <div class="sub">Manage the products you're currently selling</div>
+      </div>
+      <button class="add-btn" id="addListingBtn" type="button">+ Add New Listing</button>
+    </div>
+    <div class="data-card">
+      <table>
+        <thead>
+          <tr><th>Product</th><th>Price</th><th>Stock</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody id="listingsBody">
+          <tr><td colspan="5" class="empty-row">Loading listings…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" id="ordersSection">
+    <div class="panel-head">
+      <div>
+        <h2>Recent Orders</h2>
+        <div class="sub">Update order status as you pack and ship</div>
+      </div>
+      <button class="icon-btn" type="button" id="refreshOrders" style="min-width:auto;height:auto;padding:8px 12px;border:1px solid var(--border);border-radius:7px;background:#fff;flex-direction:row;gap:6px;font-size:12px;font-weight:600;color:var(--green-deep)">
+        ↻ Refresh
+      </button>
+    </div>
+    <div class="data-card">
+      <table>
+        <thead>
+          <tr><th>Order</th><th>Buyer</th><th>Item</th><th>Total</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody id="ordersBody">
+          <tr><td colspan="6" class="empty-row">Loading orders…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<!-- Wallet modal -->
+<div class="overlay" id="walletOverlay">
+  <div class="modal-box">
+    <h2>Seller Wallet</h2>
+    <p class="sub">Your earnings balance</p>
+    <div class="wallet-balance-big" id="modalWalletBalance">₹0.00</div>
+    <div class="field">
+      <label>Withdraw amount (₹)</label>
+      <input type="number" id="withdrawAmount" min="1" step="1" placeholder="e.g. 500">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" type="button" id="walletCloseBtn">Close</button>
+      <button class="btn-primary" type="button" id="withdrawBtn">Withdraw</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SUPABASE_URL = 'https://xxaehxzsgxrihsbxkspg.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_Ra5Nss03lCI4Sj5ynl5yWg_SlA0zFqj';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const $ = id => document.getElementById(id);
+let currentUser = null;
+let sellerProfile = null;
+let allListings = [];
+let allOrders = [];
+
+const CATEGORY_TABLES = ['fruits', 'vegetables', 'grains'];
+const CATEGORY_EMOJI = { fruits: '🍎', vegetables: '🥦', grains: '🌾' };
+const STATUS_FLOW = {
+  pending:   { next: 'confirmed', label: 'Confirm Order' },
+  confirmed: { next: 'shipped',   label: 'Mark Shipped' },
+  shipped:   { next: 'delivered', label: 'Mark Delivered' },
+  delivered: { next: null,        label: 'Completed' },
+  cancelled: { next: null,        label: 'Cancelled' }
+};
+
+function showToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+function fmtMoney(n) {
+  return '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+}
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function shortId(id) {
+  return '#' + String(id).slice(0, 6).toUpperCase();
+}
+function initials(name) {
+  return (name || '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0].toUpperCase()).join('') || 'S';
+}
+
+function setAvatar(el, name, avatarUrl) {
+  if (avatarUrl) {
+    el.innerHTML = `<img src="${escapeHtml(avatarUrl)}" alt="" onerror="this.parentNode.textContent='${initials(name)}'"/>`;
+  } else {
+    el.textContent = initials(name);
+  }
+}
+
+/* ── Auth + profile ── */
+async function init() {
+  $('loadingBar').classList.add('show');
+  try {
+    const { data: { user }, error } = await supabaseClient.auth.getUser();
+    if (error || !user) {
+      window.location.href = '/login.html';
+      return;
+    }
+    currentUser = user;
+
+    // 1) Try sellers table
+    let { data: seller, error: sellerErr } = await supabaseClient
+      .from('sellers')
+      .select('*')
+      .eq('id', user.id)
+      .maybeSingle();
+
+    // 2) Always also load profile for name/email/avatar
+    const { data: profile } = await supabaseClient
+      .from('profiles')
+      .select('full_name, email, avatar_url, is_verified, is_active')
+      .eq('id', user.id)
+      .single();
+
+    if (!profile?.is_verified) {
+      showToast('You need to be a verified seller.');
+      setTimeout(() => { window.location.href = '/verification'; }, 1600);
+      return;
+    }
+
+    if (!seller) {
+      // Create seller row from profile
+      const { data: created, error: upErr } = await supabaseClient
+        .from('sellers')
+        .upsert({
+          id: user.id,
+          full_name: profile.full_name || 'Seller',
+          email: profile.email || user.email,
+          avatar_url: profile.avatar_url || null,
+          wallet_balance: 0,
+          is_active: true
+        }, { onConflict: 'id' })
+        .select()
+        .single();
+
+      if (upErr) console.warn('Could not upsert seller:', upErr);
+      seller = created || {
+        id: user.id,
+        full_name: profile.full_name || 'Seller',
+        email: profile.email || user.email,
+        avatar_url: profile.avatar_url,
+        wallet_balance: 0
+      };
+    }
+
+    // Prefer profile name/email/avatar if seller fields are empty
+    sellerProfile = {
+      ...seller,
+      full_name: seller.full_name || profile?.full_name || 'Seller',
+      email: seller.email || profile?.email || user.email || '',
+      avatar_url: seller.avatar_url || profile?.avatar_url || null,
+      wallet_balance: seller.wallet_balance ?? 0
+    };
+
+    renderProfileUI();
+    await Promise.all([loadListings(), loadOrders()]);
+    renderChart();
+  } catch (err) {
+    console.error(err);
+    showToast('Could not load dashboard.');
+  } finally {
+    $('loadingBar').classList.remove('show');
+  }
+}
+
+function renderProfileUI() {
+  const name = sellerProfile.full_name || 'Seller';
+  const email = sellerProfile.email || '';
+  const bal = Number(sellerProfile.wallet_balance || 0);
+
+  $('sellerName').textContent = name;
+  $('panelName').textContent = name;
+  $('panelEmail').textContent = email;
+
+  setAvatar($('headerAvatar'), name, sellerProfile.avatar_url);
+  setAvatar($('panelAvatar'), name, sellerProfile.avatar_url);
+
+  $('statWallet').textContent = fmtMoney(bal);
+  $('modalWalletBalance').textContent = fmtMoney(bal);
+  $('walletBadge').textContent = fmtMoney(bal);
+}
+
+/* ── Profile panel ── */
+$('profileTrigger').addEventListener('click', e => {
+  e.stopPropagation();
+  $('profilePanel').classList.toggle('show');
+});
+$('profilePanel').addEventListener('click', e => e.stopPropagation());
+document.addEventListener('click', () => $('profilePanel').classList.remove('show'));
+
+$('menuListings').addEventListener('click', () => {
+  $('profilePanel').classList.remove('show');
+  $('listingsSection').scrollIntoView({ behavior: 'smooth' });
+});
+$('menuOrders').addEventListener('click', () => {
+  $('profilePanel').classList.remove('show');
+  $('ordersSection').scrollIntoView({ behavior: 'smooth' });
+});
+$('menuWallet').addEventListener('click', () => {
+  $('profilePanel').classList.remove('show');
+  openWallet();
+});
+$('logoutBtn').addEventListener('click', async () => {
+  await supabaseClient.auth.signOut();
+  window.location.href = '/login.html';
+});
+
+/* ── Listings ── */
+async function loadListings() {
+  const results = await Promise.all(
+    CATEGORY_TABLES.map(table =>
+      supabaseClient.from(table).select('*').eq('seller_id', currentUser.id).order('created_at', { ascending: false })
+    )
+  );
+
+  allListings = [];
+  results.forEach((res, i) => {
+    if (res.error) console.error(CATEGORY_TABLES[i], res.error);
+    (res.data || []).forEach(row => allListings.push({ ...row, _table: CATEGORY_TABLES[i] }));
+  });
+  allListings.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+  $('statListings').textContent = allListings.length;
+  renderListings();
+}
+
+function renderListings() {
+  const body = $('listingsBody');
+  if (!allListings.length) {
+    body.innerHTML = `<tr><td colspan="5" class="empty-row">No listings yet. Click “+ Add New Listing” to publish your first product.</td></tr>`;
+    return;
+  }
+
+  body.innerHTML = allListings.map(item => {
+    const emoji = CATEGORY_EMOJI[item._table] || '📦';
+    const status = item.status || 'active';
+    const badgeClass = status === 'active' ? 'active' : 'paused';
+    const stock = item.quantity != null ? `${item.quantity} ${item.unit || ''}` : '—';
+    const img = (item.images && item.images[0]) || item.image_url;
+
+    return `
+    <tr data-id="${item.id}" data-table="${item._table}">
+      <td>
+        <div class="prod-cell">
+          ${img
+            ? `<img class="prod-thumb" src="${escapeHtml(img)}" alt="" onerror="this.outerHTML='<div class=prod-thumb>${emoji}</div>'"/>`
+            : `<div class="prod-thumb">${emoji}</div>`}
+          <div>
+            <div class="prod-name">${escapeHtml(item.name)}</div>
+            <div class="prod-cat">${escapeHtml(item.category || item._table)}</div>
+          </div>
+        </div>
+      </td>
+      <td>${fmtMoney(item.price)} / ${escapeHtml(item.unit || 'kg')}</td>
+      <td>${escapeHtml(stock)}</td>
+      <td><span class="badge ${badgeClass}">${status}</span></td>
+      <td>
+        <div class="row-actions">
+          <button type="button" class="toggle-status" title="${status === 'active' ? 'Pause' : 'Activate'}">${status === 'active' ? '⏸' : '▶'}</button>
+          <button type="button" class="danger remove" title="Delete">✕</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+$('listingsBody').addEventListener('click', async (e) => {
+  const row = e.target.closest('tr');
+  if (!row || !row.dataset.id) return;
+  const id = row.dataset.id;
+  const table = row.dataset.table;
+  const item = allListings.find(x => x.id === id);
+
+  if (e.target.classList.contains('remove')) {
+    if (!confirm(`Delete "${item?.name}" permanently?`)) return;
+    const { error } = await supabaseClient.from(table).delete().eq('id', id);
+    if (error) { showToast(error.message); return; }
+    showToast('Listing deleted.');
+    loadListings();
+  }
+
+  if (e.target.classList.contains('toggle-status')) {
+    const newStatus = (item.status || 'active') === 'active' ? 'paused' : 'active';
+    const { error } = await supabaseClient.from(table).update({ status: newStatus }).eq('id', id);
+    if (error) { showToast(error.message); return; }
+    showToast(newStatus === 'paused' ? 'Listing paused.' : 'Listing activated.');
+    loadListings();
+  }
+});
+
+function goListProduct() {
+  window.location.href = 'listing-fixed.html';
+}
+$('addListingBtn').addEventListener('click', goListProduct);
+$('listProductBtn').addEventListener('click', goListProduct);
+
+/* ── Orders ── */
+async function loadOrders() {
+  let { data, error } = await supabaseClient
+    .from('buyer_orders')
+    .select('*')
+    .eq('seller_id', currentUser.id)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error(error);
+    // Fallback by seller name
+    const { data: byName } = await supabaseClient
+      .from('buyer_orders')
+      .select('*')
+      .eq('seller_name', sellerProfile.full_name)
+      .order('created_at', { ascending: false });
+    allOrders = byName || [];
+  } else {
+    allOrders = data || [];
+  }
+
+  const active = allOrders.filter(o => ['pending','confirmed','shipped'].includes(o.status)).length;
+  const deliveredSales = allOrders
+    .filter(o => o.status === 'delivered')
+    .reduce((sum, o) => sum + Number(o.total_amount || 0), 0);
+
+  $('statOrders').textContent = active;
+  $('statSales').textContent = fmtMoney(deliveredSales);
+  renderOrders();
+  renderChart();
+}
+
+function renderOrders() {
+  const body = $('ordersBody');
+  if (!allOrders.length) {
+    body.innerHTML = `<tr><td colspan="6" class="empty-row">No orders yet. Once buyers order your products, they will appear here.</td></tr>`;
+    return;
+  }
+
+  body.innerHTML = allOrders.map(o => {
+    const flow = STATUS_FLOW[o.status] || STATUS_FLOW.pending;
+    const canAdvance = flow.next !== null;
+    return `
+    <tr data-id="${o.id}" data-status="${o.status}">
+      <td>${shortId(o.id)}</td>
+      <td>${escapeHtml((o.buyer_id || 'Buyer').toString().slice(0, 8))}…</td>
+      <td>${escapeHtml(o.product_name)} · ${o.quantity} ${escapeHtml(o.unit)}</td>
+      <td>${fmtMoney(o.total_amount)}</td>
+      <td class="status-cell"><span class="badge ${o.status}">${o.status}</span></td>
+      <td>
+        <button type="button" class="status-btn" data-next="${flow.next || ''}" ${canAdvance ? '' : 'disabled'}>
+          ${flow.label}
+        </button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+$('ordersBody').addEventListener('click', async (e) => {
+  if (!e.target.classList.contains('status-btn') || e.target.disabled) return;
+  const row = e.target.closest('tr');
+  const id = row.dataset.id;
+  const next = e.target.dataset.next;
+  if (!next) return;
+
+  e.target.disabled = true;
+  e.target.textContent = 'Updating…';
+
+  const payload = { status: next };
+  if (next === 'delivered') {
+    payload.payout_status = 'pending';
+  }
+
+  const { error } = await supabaseClient
+    .from('buyer_orders')
+    .update(payload)
+    .eq('id', id);
+
+  if (error) {
+    showToast(error.message);
+    e.target.disabled = false;
+    e.target.textContent = STATUS_FLOW[row.dataset.status]?.label || 'Update';
+    return;
+  }
+
+  if (next === 'delivered') {
+    showToast('Delivered · payout pending admin approval');
+  } else {
+    showToast(`Order marked as ${next}`);
+  }
+
+  loadOrders();
+});
+
+$('refreshOrders').addEventListener('click', () => { loadOrders(); showToast('Orders refreshed.'); });
+
+/* ── Chart ── */
+function renderChart() {
+  const chart = $('chartBars');
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    d.setHours(0, 0, 0, 0);
+    days.push({
+      date: d,
+      label: i === 0 ? 'Today' : d.toLocaleDateString('en-IN', { weekday: 'short' }),
+      value: 0
+    });
+  }
+
+  allOrders.filter(o => o.status === 'delivered').forEach(o => {
+    const od = new Date(o.created_at);
+    od.setHours(0, 0, 0, 0);
+    const match = days.find(d => d.date.getTime() === od.getTime());
+    if (match) match.value += Number(o.total_amount || 0);
+  });
+
+  const max = Math.max(...days.map(d => d.value), 1);
+  chart.innerHTML = '';
+  days.forEach((d, i) => {
+    const pct = Math.max(Math.round((d.value / max) * 100), d.value ? 4 : 2);
+    const col = document.createElement('div');
+    col.className = 'bar-col';
+    col.innerHTML = `
+      <div class="bar-value">${d.value ? fmtMoney(d.value) : '—'}</div>
+      <div class="bar${d.label === 'Today' ? ' today' : ''}" style="--h:${pct}%; animation-delay:${0.1 + i * 0.08}s"></div>
+      <div class="bar-label">${d.label}</div>`;
+    chart.appendChild(col);
+  });
+}
+
+/* ── Wallet ── */
+function openWallet() {
+  renderProfileUI();
+  $('withdrawAmount').value = '';
+  $('walletOverlay').classList.add('show');
+}
+$('walletHeaderBtn').addEventListener('click', openWallet);
+$('walletStatCard').addEventListener('click', openWallet);
+$('walletCloseBtn').addEventListener('click', () => $('walletOverlay').classList.remove('show'));
+$('walletOverlay').addEventListener('click', e => {
+  if (e.target.id === 'walletOverlay') $('walletOverlay').classList.remove('show');
+});
+
+$('withdrawBtn').addEventListener('click', async () => {
+  const amount = parseFloat($('withdrawAmount').value);
+  if (!amount || amount <= 0) { showToast('Enter a valid amount.'); return; }
+  const bal = Number(sellerProfile.wallet_balance || 0);
+  if (amount > bal) { showToast('Insufficient balance.'); return; }
+
+  $('withdrawBtn').disabled = true;
+  const newBal = bal - amount;
+  const { error } = await supabaseClient
+    .from('sellers')
+    .update({ wallet_balance: newBal })
+    .eq('id', currentUser.id);
+
+  if (error) showToast(error.message);
+  else {
+    sellerProfile.wallet_balance = newBal;
+    renderProfileUI();
+    showToast(`Withdrew ${fmtMoney(amount)}`);
+    $('walletOverlay').classList.remove('show');
+  }
+  $('withdrawBtn').disabled = false;
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    $('walletOverlay').classList.remove('show');
+    $('profilePanel').classList.remove('show');
+  }
+});
+
+init();
+</script>
+</body>
+</html>
